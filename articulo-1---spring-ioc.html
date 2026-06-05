@@ -18,7 +18,7 @@
         <link rel="prev" href="introduccion.html">
       
       
-        <link rel="next" href="articulo-2-ejemplos-de-arquitecturas-web-de-tres-capas.html">
+        <link rel="next" href="articulo-2---ejemplos-de-arquitecturas-web-de-tres-capas.html">
       
       
         
@@ -56,6 +56,8 @@
     
     
       <link rel="stylesheet" href="stylesheets/focus.css">
+    
+      <link rel="stylesheet" href="stylesheets/bidi.css">
     
     <script>__md_scope=new URL(".",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
@@ -390,10 +392,10 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#21-configuracion-de-una-aplicacion-de-tres-capas-con-spring" class="md-nav__link">
+  <a href="#21-configurar-una-aplicacion-de-tres-capas-con-spring" class="md-nav__link">
     <span class="md-ellipsis">
       
-        2.1. Configuración de una aplicación de tres capas con Spring
+        2.1. Configurar una aplicación de tres capas con Spring
       
     </span>
   </a>
@@ -585,10 +587,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#2465-spring-archivos-de-configuracion" class="md-nav__link">
+  <a href="#2465-los-archivos-de-configuracion-spring" class="md-nav__link">
     <span class="md-ellipsis">
       
-        2.4.6.5. [Spring] Archivos de configuración
+        2.4.6.5. Los archivos de configuración [Spring]
       
     </span>
   </a>
@@ -642,14 +644,14 @@
   
   
     <li class="md-nav__item">
-      <a href="articulo-2-ejemplos-de-arquitecturas-web-de-tres-capas.html" class="md-nav__link">
+      <a href="articulo-2---ejemplos-de-arquitecturas-web-de-tres-capas.html" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    3. Artículo 2: Ejemplos de arquitecturas web de tres capas
+    3. Artículo 2 - Ejemplos de arquitecturas web de tres capas
   
 
     
@@ -734,25 +736,26 @@
 
 
 <h1 id="2-articulo-1-spring-ioc">2. <span style="color: #365f91">Artículo 1 - Spring IoC</span></h1>
-<p><strong>Objetivos de este documento</strong>:</p>
+<p><strong>Objetivos del documento</strong>:</p>
 <ul>
-<li>explorar las posibilidades de configuración e integración del marco Spring (http://www.springframework.org)</li>
-<li>definir y utilizar el concepto de IoC (Inversión de control), también conocido como inyección de dependencias</li>
+  <li>descubrir las posibilidades de configuración e integración del marco Spring (http://www.springframework.org)
+  </li>
+  <li>definir y utilizar el concepto de IoC (Inversión de control), también denominado inyección de dependencias (Dependency Injection)
+  </li>
 </ul>
-<h2 id="21-configuracion-de-una-aplicacion-de-tres-capas-con-spring">2.1. <span style="color: #4f81bd">Configuración de una aplicación de tres capas con Spring</span></h2>
+<h2 id="21-configurar-una-aplicacion-de-tres-capas-con-spring">2.1. <span style="color: #4f81bd">Configurar una aplicación de tres capas con Spring</span></h2>
 <p>Consideremos una aplicación clásica de tres capas:</p>
-<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/10000000000006EA0000010B3D100DAD.png" width="680" height="103" style="display:inline-block; margin:4px;width:17.997cm;height:2.715cm;" class="odt-zoomable" data-zoom-src="images/10000000000006EA0000010B3D100DAD.png" /></td></tr></table>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/10000000000006EA0000010B3D100DAD.png" width="680" height="103" style="display:inline-block; margin:4px;width:17.997cm;height:2.715cm;" class="odt-zoomable" data-zoom-src="images/10000000000006EA0000010B3D100DAD.png" /></td></tr></table>
 
 <p>Supondremos que el acceso a las capas de negocio y DAO está controlado por interfaces Java:</p>
 <ol>
-<li>la interfaz [IArticlesDao] para la capa de acceso a datos</li>
-</ol>
-<ol start="2">
+  <li>la interfaz [IArticlesDao] para la capa de acceso a datos
+  </li>
   <li>la interfaz [IArticlesManager] para la capa de negocio
   </li>
 </ol>
 
-<p>En la capa de acceso a datos, o capa DAO (Data Access Object), es habitual trabajar con un SGBD y, por lo tanto, con un controlador JDBC. Consideremos el esqueleto de una clase que accede a una tabla de artículos en un SGBD:</p>
+<p>En la capa de acceso a datos o capa DAO (Data Access Object), es habitual trabajar con un SGBD y, por lo tanto, con un controlador JDBC. Consideremos el esqueleto de una clase que accede a una tabla de artículos en un SGBD:</p>
 <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-0-1"> 1</a></span>
 <span class="normal"><a href="#__codelineno-0-2"> 2</a></span>
 <span class="normal"><a href="#__codelineno-0-3"> 3</a></span>
@@ -778,7 +781,7 @@
 <span class="normal"><a href="#__codelineno-0-23">23</a></span>
 <span class="normal"><a href="#__codelineno-0-24">24</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1"></a><span class="kd">public</span><span class="w"> </span><span class="kd">class</span> <span class="nc">ArticlesDaoPlainJdbc</span><span class="w"> </span><span class="kd">implements</span><span class="w"> </span><span class="n">IArticlesDao</span><span class="w"> </span><span class="p">{</span>
 <a id="__codelineno-0-2" name="__codelineno-0-2"></a>
-<a id="__codelineno-0-3" name="__codelineno-0-3"></a><span class="w">     </span><span class="c1">// connection to data source</span>
+<a id="__codelineno-0-3" name="__codelineno-0-3"></a><span class="w">     </span><span class="c1">// conexión a la fuente de datos</span>
 <a id="__codelineno-0-4" name="__codelineno-0-4"></a><span class="w">    </span><span class="kd">private</span><span class="w"> </span><span class="n">String</span><span class="w"> </span><span class="n">driverClassName</span><span class="o">=</span><span class="kc">null</span><span class="p">;</span>
 <a id="__codelineno-0-5" name="__codelineno-0-5"></a><span class="w">    </span><span class="kd">private</span><span class="w"> </span><span class="n">Connection</span><span class="w"> </span><span class="n">connexion</span><span class="o">=</span><span class="kc">null</span><span class="p">;</span>
 <a id="__codelineno-0-6" name="__codelineno-0-6"></a><span class="w">    </span><span class="kd">private</span><span class="w"> </span><span class="n">String</span><span class="w"> </span><span class="n">url</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">null</span><span class="p">;</span>
@@ -787,11 +790,11 @@
 <a id="__codelineno-0-9" name="__codelineno-0-9"></a><span class="w"> </span><span class="p">....</span>
 <a id="__codelineno-0-10" name="__codelineno-0-10"></a>
 <a id="__codelineno-0-11" name="__codelineno-0-11"></a><span class="w">    </span><span class="kd">public</span><span class="w"> </span><span class="n">List</span><span class="w"> </span><span class="nf">getAllArticles</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
-<a id="__codelineno-0-12" name="__codelineno-0-12"></a><span class="w">        </span><span class="c1">// the list of items is requested</span>
+<a id="__codelineno-0-12" name="__codelineno-0-12"></a><span class="w">        </span><span class="c1">// se solicita la lista de artículos</span>
 <a id="__codelineno-0-13" name="__codelineno-0-13"></a><span class="w">        </span><span class="k">try</span><span class="w"> </span><span class="p">{</span>
-<a id="__codelineno-0-14" name="__codelineno-0-14"></a><span class="w">             </span><span class="c1">// load the JDBC driver</span>
+<a id="__codelineno-0-14" name="__codelineno-0-14"></a><span class="w">             </span><span class="c1">// cargar el controlador JDBC</span>
 <a id="__codelineno-0-15" name="__codelineno-0-15"></a><span class="w">            </span><span class="n">Class</span><span class="p">.</span><span class="na">forName</span><span class="p">(</span><span class="n">driverClassName</span><span class="p">);</span>
-<a id="__codelineno-0-16" name="__codelineno-0-16"></a><span class="w">            </span><span class="c1">// create a connection to BD</span>
+<a id="__codelineno-0-16" name="__codelineno-0-16"></a><span class="w">            </span><span class="c1">// crear una conexión con BD</span>
 <a id="__codelineno-0-17" name="__codelineno-0-17"></a><span class="w">            </span><span class="n">connexion</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">DriverManager</span><span class="p">.</span><span class="na">getConnection</span><span class="p">(</span><span class="n">url</span><span class="p">,</span><span class="w"> </span><span class="n">user</span><span class="p">,</span><span class="w"> </span><span class="n">pwd</span><span class="p">);</span>
 <a id="__codelineno-0-18" name="__codelineno-0-18"></a><span class="w">            </span><span class="p">...</span>
 <a id="__codelineno-0-19" name="__codelineno-0-19"></a><span class="w">        </span><span class="p">}</span><span class="w"> </span><span class="k">catch</span><span class="w"> </span><span class="p">(</span><span class="n">SQLException</span><span class="w"> </span><span class="n">ex</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
@@ -801,23 +804,23 @@
 <a id="__codelineno-0-23" name="__codelineno-0-23"></a><span class="w">        </span><span class="p">}</span>
 <a id="__codelineno-0-24" name="__codelineno-0-24"></a><span class="w">    </span><span class="p">}</span>
 </code></pre></div></td></tr></table></div>
-<p>Para realizar una operación en el DBMS, cada método requiere un objeto [Connection] que representa la conexión con la base de datos, a través de la cual se intercambiarán datos entre la base de datos y el código Java. Para crear este objeto, se necesitan cuatro datos:</p>
-<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><div markdown="block">
+<p>Para realizar una operación en SGBD, cualquier método necesita un objeto [Connection] que represente la conexión a la base de datos, a través de la cual transitarán los intercambios entre esta y el código Java. Para construir este objeto, se necesitan cuatro datos:</p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div markdown="block">
 <div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>String driverClassName
 </code></pre></div>
-</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><div style="margin:0 0 0.5em 0">el nombre de la clase del controlador JDBC del SGBD</div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><div markdown="block">
+</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">el nombre de la clase del controlador JDBC del SGBD</div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div markdown="block">
 <div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>String url
 </code></pre></div>
-</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><div style="margin:0 0 0.5em 0">la URL JDBC de la base de datos que se va a utilizar</div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><div markdown="block">
-<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>Cadena de caracteres usuario
+</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">la URL de la base de datos que se va a utilizar</div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div markdown="block">
+<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>String user
 </code></pre></div>
-</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><div style="margin:0 0 0.5em 0">las credenciales utilizadas para establecer la conexión</div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><div markdown="block">
+</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">la identidad con la que se establece la conexión</div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div markdown="block">
 <div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>String pwd
 </code></pre></div>
-</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><div style="margin:0 0 0.5em 0">La contraseña para este nombre de usuario</div></td></tr></table>
+</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">la contraseña de esta identidad</div></td></tr></table>
 
 <p>¿Cómo puede nuestra clase [ArticlesDaoPlainJdbc] anterior obtener esta información? Hay varias posibilidades:</p>
-<p><strong>Solución 1</strong>: la información está codificada de forma fija en la clase:</p>
+<p><strong>solución 1</strong>: la información está codificada de forma estática en la clase:</p>
 <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-5-1">1</a></span>
 <span class="normal"><a href="#__codelineno-5-2">2</a></span>
 <span class="normal"><a href="#__codelineno-5-3">3</a></span>
@@ -827,15 +830,15 @@
 <span class="normal"><a href="#__codelineno-5-7">7</a></span>
 <span class="normal"><a href="#__codelineno-5-8">8</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1"></a><span class="k">public</span><span class="w"> </span><span class="k">class</span><span class="w"> </span><span class="nc">ArticlesDaoPlainJdbc</span><span class="w"> </span><span class="n">implements</span><span class="w"> </span><span class="n">IArticlesDao</span><span class="w"> </span><span class="p">{</span>
 <a id="__codelineno-5-2" name="__codelineno-5-2"></a>
-<a id="__codelineno-5-3" name="__codelineno-5-3"></a><span class="w">     </span><span class="c1">// connection to data source</span>
+<a id="__codelineno-5-3" name="__codelineno-5-3"></a><span class="w">     </span><span class="c1">// conexión a la fuente de datos</span>
 <a id="__codelineno-5-4" name="__codelineno-5-4"></a><span class="w">    </span><span class="k">private</span><span class="w"> </span><span class="n">final</span><span class="w"> </span><span class="n">String</span><span class="w"> </span><span class="n">driverClassName</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">&quot;org.firebirdsql.jdbc.FBDriver&quot;</span><span class="p">;</span>
 <a id="__codelineno-5-5" name="__codelineno-5-5"></a><span class="w">    </span><span class="k">private</span><span class="w"> </span><span class="n">String</span><span class="w"> </span><span class="n">url</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">&quot;jdbc:firebirdsql:localhost/3050:d:/databases/dbarticles.gdb&quot;</span><span class="p">;</span>
 <a id="__codelineno-5-6" name="__codelineno-5-6"></a><span class="w">    </span><span class="k">private</span><span class="w"> </span><span class="n">String</span><span class="w"> </span><span class="n">user</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">&quot;someone&quot;</span><span class="p">;</span>
 <a id="__codelineno-5-7" name="__codelineno-5-7"></a><span class="w">    </span><span class="k">private</span><span class="w"> </span><span class="n">String</span><span class="w"> </span><span class="n">pwd</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">&quot;somepassword&quot;</span><span class="p">;</span>
 <a id="__codelineno-5-8" name="__codelineno-5-8"></a><span class="w"> </span><span class="p">....</span>
 </code></pre></div></td></tr></table></div>
-<p>El inconveniente de esta solución es que hay que modificar el código Java cada vez que cambie alguno de estos datos, como por ejemplo cuando se cambia la contraseña.</p>
-<p><strong>Solución 2</strong>: la información se pasa al objeto durante su construcción:</p>
+<p>El inconveniente de esta solución es que hay que modificar el código Java cada vez que se produce un cambio en esta información, por ejemplo, al cambiar la contraseña.</p>
+<p><strong>Solución 2</strong>: la información se transmite al objeto durante su construcción:</p>
 <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-6-1"> 1</a></span>
 <span class="normal"><a href="#__codelineno-6-2"> 2</a></span>
 <span class="normal"><a href="#__codelineno-6-3"> 3</a></span>
@@ -852,7 +855,7 @@
 <span class="normal"><a href="#__codelineno-6-14">14</a></span>
 <span class="normal"><a href="#__codelineno-6-15">15</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1"></a><span class="k">public</span><span class="w"> </span><span class="k">class</span><span class="w"> </span><span class="nc">ArticlesDaoPlainJdbc</span><span class="w"> </span><span class="n">implements</span><span class="w"> </span><span class="n">IArticlesDao</span><span class="w"> </span><span class="p">{</span>
 <a id="__codelineno-6-2" name="__codelineno-6-2"></a>
-<a id="__codelineno-6-3" name="__codelineno-6-3"></a><span class="w">     </span><span class="c1">// connection to data source</span>
+<a id="__codelineno-6-3" name="__codelineno-6-3"></a><span class="w">     </span><span class="c1">// conexión a la fuente de datos</span>
 <a id="__codelineno-6-4" name="__codelineno-6-4"></a><span class="w">    </span><span class="k">private</span><span class="w"> </span><span class="n">final</span><span class="w"> </span><span class="n">String</span><span class="w"> </span><span class="n">driverClassName</span><span class="p">;</span>
 <a id="__codelineno-6-5" name="__codelineno-6-5"></a><span class="w">    </span><span class="k">private</span><span class="w"> </span><span class="n">String</span><span class="w"> </span><span class="n">url</span><span class="p">;</span>
 <a id="__codelineno-6-6" name="__codelineno-6-6"></a><span class="w">    </span><span class="k">private</span><span class="w"> </span><span class="n">String</span><span class="w"> </span><span class="n">user</span><span class="p">;</span>
@@ -866,8 +869,8 @@
 <a id="__codelineno-6-14" name="__codelineno-6-14"></a><span class="w">    </span><span class="p">...</span>
 <a id="__codelineno-6-15" name="__codelineno-6-15"></a><span class="w">    </span><span class="p">}</span>
 </code></pre></div></td></tr></table></div>
-<p>En este caso, el objeto recibe la información que necesita para funcionar en el momento de su creación. El problema se traslada entonces al código que le ha proporcionado esos cuatro datos. ¿Cómo los ha obtenido? La siguiente clase [ArticlesManagerWithDataBase] de la capa de negocio podría crear un objeto [ArticlesDaoPlainJdbc] a partir de la capa de acceso a datos:</p>
-<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/1000000000000574000000DCCE9FF2AB.png" width="680" height="107" style="display:inline-block; margin:4px;width:17.997cm;height:2.836cm;" class="odt-zoomable" data-zoom-src="images/1000000000000574000000DCCE9FF2AB.png" /></td></tr></table>
+<p>Aquí, el objeto recibe, al crearse, la información que necesita para funcionar. El problema se traslada entonces al código que le ha transmitido los cuatro datos. ¿Cómo los ha obtenido? La siguiente clase [ArticlesManagerWithDataBase] de la capa de negocio podría crear un objeto [ArticlesDaoPlainJdbc] de la capa de acceso a datos:</p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/1000000000000574000000DCCE9FF2AB.png" width="680" height="107" style="display:inline-block; margin:4px;width:17.997cm;height:2.836cm;" class="odt-zoomable" data-zoom-src="images/1000000000000574000000DCCE9FF2AB.png" /></td></tr></table>
 
 <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-7-1"> 1</a></span>
 <span class="normal"><a href="#__codelineno-7-2"> 2</a></span>
@@ -886,12 +889,12 @@
 <span class="normal"><a href="#__codelineno-7-15">15</a></span>
 <span class="normal"><a href="#__codelineno-7-16">16</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1"></a><span class="k">public</span><span class="w"> </span><span class="k">class</span><span class="w"> </span><span class="nc">ArticlesManagerWithDataBase</span><span class="w"> </span><span class="n">implements</span><span class="w"> </span><span class="n">IArticlesManager</span><span class="w"> </span><span class="p">{</span>
 <a id="__codelineno-7-2" name="__codelineno-7-2"></a>
-<a id="__codelineno-7-3" name="__codelineno-7-3"></a><span class="w">    </span><span class="c1">// a data access instance</span>
+<a id="__codelineno-7-3" name="__codelineno-7-3"></a><span class="w">    </span><span class="c1">// una instancia de acceso a datos</span>
 <a id="__codelineno-7-4" name="__codelineno-7-4"></a><span class="w">    </span><span class="k">private</span><span class="w"> </span><span class="n">IArticlesDao</span><span class="w"> </span><span class="n">articlesDao</span><span class="p">;</span>
 <a id="__codelineno-7-5" name="__codelineno-7-5"></a><span class="w"> </span><span class="p">....</span>
 <a id="__codelineno-7-6" name="__codelineno-7-6"></a><span class="w">    </span><span class="k">public</span><span class="w"> </span><span class="nf">ArticlesManagerWithDataBase</span><span class="w"> </span><span class="p">(</span><span class="n">String</span><span class="w"> </span><span class="n">driverClassName</span><span class="p">,</span><span class="w"> </span><span class="n">String</span><span class="w"> </span><span class="n">url</span><span class="p">,</span><span class="w"> </span><span class="n">String</span><span class="w"> </span><span class="n">user</span><span class="p">,</span><span class="w"> </span><span class="n">String</span><span class="w"> </span><span class="n">pwd</span><span class="p">,</span><span class="w"> </span><span class="p">...)</span><span class="w"> </span><span class="p">{</span>
 <a id="__codelineno-7-7" name="__codelineno-7-7"></a><span class="w">        </span><span class="p">...</span><span class="w"> </span>
-<a id="__codelineno-7-8" name="__codelineno-7-8"></a><span class="w">         </span><span class="c1">// creation of a data access service</span>
+<a id="__codelineno-7-8" name="__codelineno-7-8"></a><span class="w">         </span><span class="c1">// creación del servicio de acceso a datos</span>
 <a id="__codelineno-7-9" name="__codelineno-7-9"></a><span class="w">        </span><span class="n">articlesDao</span><span class="w"> </span><span class="o">=</span><span class="p">(</span><span class="n">IArticlesDao</span><span class="p">)</span><span class="k">new</span><span class="w"> </span><span class="n">ArticlesDaoPlainJdbc</span><span class="p">(</span><span class="n">driverClassName</span><span class="p">,</span><span class="n">url</span><span class="p">,</span><span class="n">user</span><span class="p">,</span><span class="n">pwd</span><span class="p">);</span>
 <a id="__codelineno-7-10" name="__codelineno-7-10"></a><span class="w">    </span><span class="p">...</span>
 <a id="__codelineno-7-11" name="__codelineno-7-11"></a><span class="w">    </span><span class="p">}</span>
@@ -901,8 +904,8 @@
 <a id="__codelineno-7-15" name="__codelineno-7-15"></a><span class="w">    </span><span class="p">}</span>
 <a id="__codelineno-7-16" name="__codelineno-7-16"></a><span class="p">}</span>
 </code></pre></div></td></tr></table></div>
-<p>Podemos ver que, una vez más, la información necesaria para construir el objeto [ArticlesDaoPlainJdbc] se proporciona al constructor del objeto [ArticlesManagerWithDataBase]. Podemos imaginar que esta información le es pasada por una capa superior, como la capa de interfaz de usuario. De este modo, llegamos gradualmente a la capa más alta de la aplicación. Debido a su posición, esta capa no es llamada por una capa que pudiera pasarle la información de configuración que necesita. Por lo tanto, debemos encontrar una alternativa a la configuración basada en constructores. El enfoque estándar para configurar una aplicación en su capa más alta es utilizar un archivo que contenga toda la información susceptible de cambiar con el tiempo. Puede haber varios archivos de este tipo. Al iniciar la aplicación, una capa de inicialización creará entonces todos o parte de los objetos requeridos por las distintas capas de la aplicación.</p>
-<p>Existe una gran variedad de archivos de configuración. La tendencia actual es utilizar archivos XML. Este es el enfoque adoptado por Spring. El archivo que configura un objeto [ArticlesDaoPlainJdbc] podría tener este aspecto:</p>
+<p>Se observa que, una vez más, la información necesaria para la construcción del objeto [ArticlesDaoPlainJdbc] se proporciona al constructor del objeto [ArticlesManagerWithDataBase]. Es de suponer que dicha información le es transmitida por una capa superior, como la capa de interfaz con el usuario. De este modo, poco a poco, llegamos a la capa más alta de la aplicación. Debido a su posición, esta no es llamada por ninguna capa que pueda transmitirle la información de configuración que necesita. Por lo tanto, hay que encontrar una solución alternativa a la configuración por parte del constructor. La solución habitual para configurar una aplicación en su capa más alta es el uso de un archivo en el que se recopila toda la información susceptible de cambiar con el tiempo. Puede haber varios archivos de este tipo. Al iniciar la aplicación, una capa de inicialización creará entonces todos o parte de los objetos necesarios para las diferentes capas de la aplicación.</p>
+<p>Existe una gran variedad de archivos de configuración. La tendencia actual es utilizar archivos XML. Este es el formato adoptado por Spring. El archivo que configura un objeto [ArticlesDaoPlainJdbc] podría ser el siguiente:</p>
 <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-8-1"> 1</a></span>
 <span class="normal"><a href="#__codelineno-8-2"> 2</a></span>
 <span class="normal"><a href="#__codelineno-8-3"> 3</a></span>
@@ -924,7 +927,7 @@
 <span class="normal"><a href="#__codelineno-8-19">19</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1"></a><span class="cp">&lt;?xml version=&quot;1.0&quot; encoding=&quot;UTF-8&quot;?&gt;</span>
 <a id="__codelineno-8-2" name="__codelineno-8-2"></a><span class="cp">&lt;!DOCTYPE beans SYSTEM &quot;http://www.springframework.org/dtd/spring-beans.dtd&quot;&gt;</span>
 <a id="__codelineno-8-3" name="__codelineno-8-3"></a><span class="nt">&lt;beans&gt;</span>
-<a id="__codelineno-8-4" name="__codelineno-8-4"></a><span class="w">     </span><span class="cm">&lt;!-- data access class --&gt;</span>
+<a id="__codelineno-8-4" name="__codelineno-8-4"></a><span class="w">     </span><span class="cm">&lt;!-- la clase de acceso a los datos --&gt;</span>
 <a id="__codelineno-8-5" name="__codelineno-8-5"></a><span class="w">    </span><span class="nt">&lt;bean</span><span class="w"> </span><span class="na">id=</span><span class="s">&quot;articlesDao&quot;</span><span class="w"> </span><span class="na">class=</span><span class="s">&quot;istia.st.articles.dao.ArticlesDaoPlainJdbc&quot;</span><span class="nt">&gt;</span>
 <a id="__codelineno-8-6" name="__codelineno-8-6"></a><span class="w">        </span><span class="nt">&lt;constructor-arg</span><span class="w"> </span><span class="na">index=</span><span class="s">&quot;0&quot;</span><span class="nt">&gt;</span>
 <a id="__codelineno-8-7" name="__codelineno-8-7"></a><span class="w">            </span><span class="nt">&lt;value&gt;</span>org.firebirdsql.jdbc.FBDriver<span class="nt">&lt;/value&gt;</span>
@@ -941,11 +944,11 @@
 <a id="__codelineno-8-18" name="__codelineno-8-18"></a><span class="w">    </span><span class="nt">&lt;/bean&gt;</span>
 <a id="__codelineno-8-19" name="__codelineno-8-19"></a><span class="nt">&lt;/beans&gt;</span>
 </code></pre></div></td></tr></table></div>
-<p>Una aplicación es un conjunto de objetos que Spring denomina <strong>«beans»</strong>, ya que siguen el estándar JavaBean para nombrar los accesores e inicializadores (getters/setters) de los campos privados de un objeto. Los objetos de una aplicación que cumplen una función específica suelen crearse como una única instancia. A estos se les denomina <strong>singletons</strong>. Por lo tanto, en nuestro ejemplo de aplicación de varios niveles que se analiza aquí, el acceso a la base de datos de artículos será gestionado por una única instancia de la clase [ArticlesDaoPlainJdbc]. En el caso de una aplicación web, estos objetos de servicio atienden a varios clientes a la vez. No se crea un objeto de servicio para cada cliente.</p>
-<p>El archivo de configuración de Spring anterior permite la creación de un único objeto de servicio de tipo [ArticlesDaoPlainJdbc] en un paquete denominado [istia.st.articles.dao]. Los cuatro datos requeridos por el constructor de este objeto se definen dentro de una etiqueta <strong>&lt;bean&gt;...&lt;/bean&gt;</strong>. Habrá tantas etiquetas <strong>&lt;bean&gt;</strong> como singletons se vayan a crear.</p>
-<p>¿Cuándo se crearán los objetos definidos en el archivo Spring? La inicialización de la aplicación puede gestionarse mediante el método <strong>main</strong> de la aplicación, si es que dispone de uno. En el caso de una aplicación web, podría tratarse del método [<strong>init</strong>] del servlet principal. Toda aplicación cuenta con un método cuya ejecución está garantizada como la primera. Por lo general, es dentro de este método donde tiene lugar la creación de los singletons.</p>
-<p>Veamos un ejemplo. Supongamos que queremos probar la clase [ArticlesDaoPlainJdbc] anterior utilizando una prueba JUnit. Una clase de prueba JUnit tiene un método [<strong>setUp</strong>] que se ejecuta antes que cualquier otro método. Aquí es donde crearemos el singleton [ArticlesDaoPlainJdbc].</p>
-<p>Si seguimos el enfoque de pasar la información de configuración a través del constructor, tendremos la siguiente clase de prueba:</p>
+<p>Una aplicación es un conjunto de objetos que Spring denomina <strong>beans</strong>, ya que siguen la norma JavaBean de nomenclatura de los accesores e inicializadores (getters/setters) de los campos privados de un objeto. Los objetos que, en una aplicación, tienen la función de prestar un servicio suelen crearse en un único ejemplar. Se denominan <strong>singletons</strong>. Así, en nuestro ejemplo de aplicación de varios niveles que estamos analizando aquí, el acceso a la base de datos de artículos estará garantizado por un único ejemplar de la clase [ArticlesDaoPlainJdbc]. En una aplicación web, estos objetos de servicio atienden a varios clients a la vez. No se crea un objeto de servicio por cada cliente.</p>
+<p>El archivo de configuración de Spring anterior permite crear un único objeto de servicio de tipo [ArticlesDaoPlainJdbc] en un paquete denominado [istia.st.articles.dao]. Los cuatro datos necesarios para el constructor de este objeto se definen dentro de una etiqueta <strong>&lt;bean&gt;...&lt;/bean&gt;</strong>. Habrá tantas etiquetas <strong>&lt;bean&gt;</strong> como singletons haya que construir.</p>
+<p>¿En qué momento se llevará a cabo la construcción de los objetos definidos en el archivo Spring? La inicialización de una aplicación puede delegarse al método <strong>main</strong> de dicha aplicación, si es que tiene uno. En el caso de una aplicación web, puede ser el método [init] del servlet principal. En toda aplicación hay un método que se ejecuta con seguridad en primer lugar. Por lo general, es en este donde se lleva a cabo la construcción de los singletons.</p>
+<p>Veamos un ejemplo. Supongamos que queremos probar la clase [ArticlesDaoPlainJdbc] anterior mediante una prueba JUnit. Una clase de prueba JUnit tiene un método [setUp] que se ejecuta antes que cualquier otro método. Es ahí donde se creará el singleton [ArticlesDaoPlainJdbc].</p>
+<p>Si seguimos la solución de pasar la información de configuración mediante el constructor, tendremos la siguiente clase de prueba:</p>
 <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-9-1"> 1</a></span>
 <span class="normal"><a href="#__codelineno-9-2"> 2</a></span>
 <span class="normal"><a href="#__codelineno-9-3"> 3</a></span>
@@ -958,22 +961,22 @@
 <span class="normal"><a href="#__codelineno-9-10">10</a></span>
 <span class="normal"><a href="#__codelineno-9-11">11</a></span>
 <span class="normal"><a href="#__codelineno-9-12">12</a></span>
-<span class="normal"><a href="#__codelineno-9-13">13</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-9-1" name="__codelineno-9-1"></a><span class="n">public</span> <span class="k">class</span><span class="w"> </span><span class="nc">TestArticlesPlainJdbc</span> <span class="n">extends</span> <span class="n">TestCase</span> <span class="p">{</span>
-<a id="__codelineno-9-2" name="__codelineno-9-2"></a>    <span class="o">//</span> <span class="n">tests</span> <span class="n">the</span> <span class="n">ArticlesDaoPlainJdbc</span> <span class="n">item</span> <span class="n">access</span> <span class="k">class</span>
-<a id="__codelineno-9-3" name="__codelineno-9-3"></a><span class="w">     </span><span class="err">// </span><span class="nc">the</span> <span class="n">data</span> <span class="n">source</span> <span class="ow">is</span> <span class="n">defined</span> <span class="ow">in</span> <span class="n">sprintest</span>
+<span class="normal"><a href="#__codelineno-9-13">13</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-9-1" name="__codelineno-9-1"></a><span class="kd">public</span><span class="w"> </span><span class="kd">class</span> <span class="nc">TestArticlesPlainJdbc</span><span class="w"> </span><span class="kd">extends</span><span class="w"> </span><span class="n">TestCase</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-9-2" name="__codelineno-9-2"></a><span class="w">    </span><span class="c1">// prueba la clase de acceso al elemento ArticlesDaoPlainJdbc</span>
+<a id="__codelineno-9-3" name="__codelineno-9-3"></a><span class="w">     </span><span class="c1">// la fuente de datos se define en sprintest</span>
 <a id="__codelineno-9-4" name="__codelineno-9-4"></a>
-<a id="__codelineno-9-5" name="__codelineno-9-5"></a>     <span class="o">//</span> <span class="n">an</span> <span class="n">instance</span> <span class="n">of</span> <span class="n">the</span> <span class="k">class</span><span class="w"> </span><span class="nc">under</span> <span class="n">test</span>
-<a id="__codelineno-9-6" name="__codelineno-9-6"></a>    <span class="n">private</span> <span class="n">IArticlesDao</span> <span class="n">articlesDao</span><span class="p">;</span>
+<a id="__codelineno-9-5" name="__codelineno-9-5"></a><span class="w">     </span><span class="c1">// una instancia de la clase sometida a prueba</span>
+<a id="__codelineno-9-6" name="__codelineno-9-6"></a><span class="w">    </span><span class="kd">private</span><span class="w"> </span><span class="n">IArticlesDao</span><span class="w"> </span><span class="n">articlesDao</span><span class="p">;</span>
 <a id="__codelineno-9-7" name="__codelineno-9-7"></a>
-<a id="__codelineno-9-8" name="__codelineno-9-8"></a>    <span class="n">protected</span> <span class="n">void</span> <span class="n">setUp</span><span class="p">()</span> <span class="n">throws</span> <span class="ne">Exception</span><span class="p">{</span>
-<a id="__codelineno-9-9" name="__codelineno-9-9"></a>        <span class="o">//</span> <span class="n">retrieves</span> <span class="n">a</span> <span class="n">data</span> <span class="n">access</span> <span class="n">instance</span>
-<a id="__codelineno-9-10" name="__codelineno-9-10"></a>        <span class="n">articlesDao</span> <span class="o">=</span>
-<a id="__codelineno-9-11" name="__codelineno-9-11"></a>            <span class="p">(</span><span class="n">IArticlesDao</span><span class="p">)</span> <span class="n">new</span> <span class="n">ArticlesDaoPlainJdbc</span><span class="p">(</span><span class="s2">&quot;org.firebirdsql.jdbc.FBDriver&quot;</span><span class="p">,</span>
-<a id="__codelineno-9-12" name="__codelineno-9-12"></a>                <span class="s2">&quot;jdbc:firebirdsql:localhost/3050:d:/databases/dbarticles.gdb&quot;</span><span class="p">,</span><span class="s2">&quot;someone&quot;</span><span class="p">,</span><span class="s2">&quot;somepassword&quot;</span><span class="p">);</span>
-<a id="__codelineno-9-13" name="__codelineno-9-13"></a>    <span class="p">}</span>
+<a id="__codelineno-9-8" name="__codelineno-9-8"></a><span class="w">    </span><span class="kd">protected</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">setUp</span><span class="p">()</span><span class="w"> </span><span class="kd">throws</span><span class="w"> </span><span class="n">Exception</span><span class="p">{</span>
+<a id="__codelineno-9-9" name="__codelineno-9-9"></a><span class="w">        </span><span class="c1">// recupera una instancia de acceso a datos</span>
+<a id="__codelineno-9-10" name="__codelineno-9-10"></a><span class="w">        </span><span class="n">articlesDao</span><span class="w"> </span><span class="o">=</span>
+<a id="__codelineno-9-11" name="__codelineno-9-11"></a><span class="w">            </span><span class="p">(</span><span class="n">IArticlesDao</span><span class="p">)</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">ArticlesDaoPlainJdbc</span><span class="p">(</span><span class="s">&quot;org.firebirdsql.jdbc.FBDriver&quot;</span><span class="p">,</span>
+<a id="__codelineno-9-12" name="__codelineno-9-12"></a><span class="w">                </span><span class="s">&quot;jdbc:firebirdsql:localhost/3050:d:/databases/dbarticles.gdb&quot;</span><span class="p">,</span><span class="s">&quot;someone&quot;</span><span class="p">,</span><span class="s">&quot;somepassword&quot;</span><span class="p">);</span>
+<a id="__codelineno-9-13" name="__codelineno-9-13"></a><span class="w">    </span><span class="p">}</span>
 </code></pre></div></td></tr></table></div>
-<p>La clase de llamada [TestArticlesPlainJdbc] debe conocer los cuatro datos necesarios para inicializar el singleton [ArticlesDaoPlainJdbc] que se va a construir. </p>
-<p>Si seguimos el enfoque de pasar la información de configuración a través de un archivo de configuración, podríamos tener la siguiente clase de prueba utilizando el archivo Spring descrito anteriormente.</p>
+<p>La clase de llamada [TestArticlesPlainJdbc] debe conocer los cuatro datos necesarios para la inicialización del singleton [ArticlesDaoPlainJdbc] que se va a construir. </p>
+<p>Si seguimos la solución de pasar la información de configuración mediante un archivo de configuración, podríamos tener la siguiente clase de prueba utilizando el archivo Spring descrito anteriormente.</p>
 <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-10-1"> 1</a></span>
 <span class="normal"><a href="#__codelineno-10-2"> 2</a></span>
 <span class="normal"><a href="#__codelineno-10-3"> 3</a></span>
@@ -985,20 +988,20 @@
 <span class="normal"><a href="#__codelineno-10-9"> 9</a></span>
 <span class="normal"><a href="#__codelineno-10-10">10</a></span>
 <span class="normal"><a href="#__codelineno-10-11">11</a></span>
-<span class="normal"><a href="#__codelineno-10-12">12</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-10-1" name="__codelineno-10-1"></a><span class="n">public</span> <span class="k">class</span><span class="w"> </span><span class="nc">TestSpringArticlesPlainJdbc</span> <span class="n">extends</span> <span class="n">TestCase</span> <span class="p">{</span>
-<a id="__codelineno-10-2" name="__codelineno-10-2"></a>    <span class="o">//</span> <span class="n">tests</span> <span class="n">the</span> <span class="n">ArticlesDaoJdbc</span> <span class="n">item</span> <span class="n">access</span> <span class="k">class</span>
-<a id="__codelineno-10-3" name="__codelineno-10-3"></a><span class="w">     </span><span class="err">// </span><span class="nc">the</span> <span class="n">data</span> <span class="n">source</span> <span class="ow">is</span> <span class="n">defined</span> <span class="ow">in</span> <span class="n">sprintest</span>
+<span class="normal"><a href="#__codelineno-10-12">12</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-10-1" name="__codelineno-10-1"></a><span class="kd">public</span><span class="w"> </span><span class="kd">class</span> <span class="nc">TestSpringArticlesPlainJdbc</span><span class="w"> </span><span class="kd">extends</span><span class="w"> </span><span class="n">TestCase</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-10-2" name="__codelineno-10-2"></a><span class="w">    </span><span class="c1">// prueba la clase de acceso al elemento ArticlesDaoJdbc</span>
+<a id="__codelineno-10-3" name="__codelineno-10-3"></a><span class="w">     </span><span class="c1">// la fuente de datos se define en sprintest</span>
 <a id="__codelineno-10-4" name="__codelineno-10-4"></a>
-<a id="__codelineno-10-5" name="__codelineno-10-5"></a>     <span class="o">//</span> <span class="n">an</span> <span class="n">instance</span> <span class="n">of</span> <span class="n">the</span> <span class="k">class</span><span class="w"> </span><span class="nc">under</span> <span class="n">test</span>
-<a id="__codelineno-10-6" name="__codelineno-10-6"></a>    <span class="n">private</span> <span class="n">IArticlesDao</span> <span class="n">articlesDao</span><span class="p">;</span>
+<a id="__codelineno-10-5" name="__codelineno-10-5"></a><span class="w">     </span><span class="c1">// una instancia de la clase sometida a prueba</span>
+<a id="__codelineno-10-6" name="__codelineno-10-6"></a><span class="w">    </span><span class="kd">private</span><span class="w"> </span><span class="n">IArticlesDao</span><span class="w"> </span><span class="n">articlesDao</span><span class="p">;</span>
 <a id="__codelineno-10-7" name="__codelineno-10-7"></a>
-<a id="__codelineno-10-8" name="__codelineno-10-8"></a>    <span class="n">protected</span> <span class="n">void</span> <span class="n">setUp</span><span class="p">()</span> <span class="n">throws</span> <span class="ne">Exception</span> <span class="p">{</span>
-<a id="__codelineno-10-9" name="__codelineno-10-9"></a>      <span class="o">//</span> <span class="n">retrieves</span> <span class="n">a</span> <span class="n">data</span> <span class="n">access</span> <span class="n">instance</span>
-<a id="__codelineno-10-10" name="__codelineno-10-10"></a>      <span class="n">articlesDao</span> <span class="o">=</span> <span class="p">(</span><span class="n">IArticlesDao</span><span class="p">)</span> <span class="p">(</span><span class="n">new</span> <span class="n">XmlBeanFactory</span><span class="p">(</span><span class="n">new</span> <span class="n">ClassPathResource</span><span class="p">(</span>
-<a id="__codelineno-10-11" name="__codelineno-10-11"></a>          <span class="s2">&quot;springArticlesPlainJdbc.xml&quot;</span><span class="p">)))</span><span class="o">.</span><span class="n">getBean</span><span class="p">(</span><span class="s2">&quot;articlesDao&quot;</span><span class="p">);</span>
-<a id="__codelineno-10-12" name="__codelineno-10-12"></a>    <span class="p">}</span>
+<a id="__codelineno-10-8" name="__codelineno-10-8"></a><span class="w">    </span><span class="kd">protected</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">setUp</span><span class="p">()</span><span class="w"> </span><span class="kd">throws</span><span class="w"> </span><span class="n">Exception</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-10-9" name="__codelineno-10-9"></a><span class="w">      </span><span class="c1">// recupera una instancia de acceso a datos</span>
+<a id="__codelineno-10-10" name="__codelineno-10-10"></a><span class="w">      </span><span class="n">articlesDao</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="n">IArticlesDao</span><span class="p">)</span><span class="w"> </span><span class="p">(</span><span class="k">new</span><span class="w"> </span><span class="n">XmlBeanFactory</span><span class="p">(</span><span class="k">new</span><span class="w"> </span><span class="n">ClassPathResource</span><span class="p">(</span>
+<a id="__codelineno-10-11" name="__codelineno-10-11"></a><span class="w">          </span><span class="s">&quot;springArticlesPlainJdbc.xml&quot;</span><span class="p">))).</span><span class="na">getBean</span><span class="p">(</span><span class="s">&quot;articlesDao&quot;</span><span class="p">);</span>
+<a id="__codelineno-10-12" name="__codelineno-10-12"></a><span class="w">    </span><span class="p">}</span>
 </code></pre></div></td></tr></table></div>
-<p>Aquí, la clase que realiza la llamada [TestSpringArticlesPlainJdbc] no necesita conocer la información necesaria para inicializar el singleton que se va a construir. Solo necesita saber:</p>
+<p>Aquí, la clase de llamada [TestSpringArticlesPlainJdbc] no necesita conocer la información necesaria para la inicialización del singleton que se va a construir. Solo necesita conocer:</p>
 <ol>
   <li>[springArticlesPlainJdbc.xml]: el nombre del archivo de configuración de Spring descrito anteriormente
   </li>
@@ -1006,27 +1009,27 @@
   </li>
 </ol>
 
-<p>Una modificación del archivo de configuración, al margen de estas dos entidades, no tiene ningún impacto en el código Java. Este método de configuración de los objetos de una aplicación es muy flexible. Para configurarse a sí misma, la aplicación solo necesita saber dos cosas:</p>
+<p>Cualquier modificación del archivo de configuración, al margen de estas dos entidades, no tiene ningún impacto en el código Java. Este método de configuración de los objetos de una aplicación es muy flexible. Para configurarse, esta solo necesita conocer dos cosas:</p>
 <ul>
-  <li>el nombre del archivo Spring que contiene las definiciones de los singletons que se van a crear
+  <li>el nombre del archivo Spring que contiene la definición de los singletons que se van a construir
   </li>
-  <li>los nombres de estos singletons, que el código Java utiliza para obtener una referencia a los objetos con los que se han asociado a través del archivo de configuración
+  <li>los nombres de dichos singletons, que el código Java utiliza para obtener una referencia a los objetos a los que se han asociado gracias al archivo de configuración
   </li>
 </ul>
 
 <h2 id="22-inyeccion-de-dependencias-e-inversion-de-control">2.2. <span style="color: #4f81bd">Inyección de dependencias e inversión de control</span></h2>
-<p>Introduzcamos ahora el concepto <strong>de</strong> inyección de dependencias que utiliza Spring para configurar aplicaciones. También se utiliza el término <strong>inversión de</strong> control (IoC). Consideremos la construcción del singleton [ArticlesManagerWithDataBase] en la capa de negocio de nuestra aplicación:</p>
-<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/10000000000005AA0000011FE2C73955.png" width="680" height="135" style="display:inline-block; margin:4px;width:17.997cm;height:3.561cm;" class="odt-zoomable" data-zoom-src="images/10000000000005AA0000011FE2C73955.png" /></td></tr></table>
+<p>Introduzcamos ahora el concepto <strong>de inyección de dependencias</strong> (Dependency Injection) utilizado por Spring para configurar las aplicaciones. También se utiliza el término <strong>inversión de control</strong> (Inversion of Control). Consideremos la construcción del singleton de la capa de negocio de nuestra aplicación:</p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/10000000000005AA0000011FE2C73955.png" width="680" height="135" style="display:inline-block; margin:4px;width:17.997cm;height:3.561cm;" class="odt-zoomable" data-zoom-src="images/10000000000005AA0000011FE2C73955.png" /></td></tr></table>
 
-<p>Para acceder a los datos del SGBD, la capa de negocio debe utilizar los servicios de un objeto que implemente la interfaz [IArticlesDao], por ejemplo, un objeto de tipo [ArticlesDaoPlainJdbc]. El código de la clase [ArticlesManagerWithDataBase] podría tener el siguiente aspecto:</p>
+<p>Para acceder a los datos del SGBD, la capa de negocio debe utilizar los servicios de un objeto que implemente la interfaz [IArticlesDao], por ejemplo, un objeto de tipo [ArticlesDaoPlainJdbc]. El código de la clase [ArticlesManagerWithDataBase] podría ser similar al siguiente:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a><span class="k">public</span><span class="w"> </span><span class="k">class</span><span class="w"> </span><span class="nc">ArticlesManagerWithDataBase</span><span class="w"> </span><span class="n">implements</span><span class="w"> </span><span class="n">IArticlesManager</span><span class="w"> </span><span class="p">{</span>
 <a id="__codelineno-11-2" name="__codelineno-11-2" href="#__codelineno-11-2"></a>
-<a id="__codelineno-11-3" name="__codelineno-11-3" href="#__codelineno-11-3"></a><span class="w">     </span><span class="c1">// a data access instance</span>
+<a id="__codelineno-11-3" name="__codelineno-11-3" href="#__codelineno-11-3"></a><span class="w">     </span><span class="c1">// una instancia de acceso a los datos</span>
 <a id="__codelineno-11-4" name="__codelineno-11-4" href="#__codelineno-11-4"></a><span class="w">    </span><span class="k">private</span><span class="w"> </span><span class="n">IArticlesDao</span><span class="w"> </span><span class="n">articlesDao</span><span class="p">;</span>
 <a id="__codelineno-11-5" name="__codelineno-11-5" href="#__codelineno-11-5"></a><span class="w"> </span><span class="p">....</span>
 <a id="__codelineno-11-6" name="__codelineno-11-6" href="#__codelineno-11-6"></a><span class="w">    </span><span class="k">public</span><span class="w"> </span><span class="nf">ArticlesManagerWithDataBase</span><span class="w"> </span><span class="p">(</span><span class="n">String</span><span class="w"> </span><span class="n">driverClassName</span><span class="p">,</span><span class="w"> </span><span class="n">String</span><span class="w"> </span><span class="n">url</span><span class="p">,</span><span class="w"> </span><span class="n">String</span><span class="w"> </span><span class="n">user</span><span class="p">,</span><span class="w"> </span><span class="n">String</span><span class="w"> </span><span class="n">pwd</span><span class="p">,</span><span class="w"> </span><span class="p">...)</span><span class="w"> </span><span class="p">{</span>
 <a id="__codelineno-11-7" name="__codelineno-11-7" href="#__codelineno-11-7"></a><span class="w">        </span><span class="p">...</span><span class="w"> </span>
-<a id="__codelineno-11-8" name="__codelineno-11-8" href="#__codelineno-11-8"></a><span class="w">         </span><span class="c1">// creation of a data access service</span>
+<a id="__codelineno-11-8" name="__codelineno-11-8" href="#__codelineno-11-8"></a><span class="w">         </span><span class="c1">// creación del servicio de acceso a datos</span>
 <a id="__codelineno-11-9" name="__codelineno-11-9" href="#__codelineno-11-9"></a><span class="w">        </span><span class="n">articlesDao</span><span class="w"> </span><span class="o">=</span><span class="p">(</span><span class="n">IArticlesDao</span><span class="p">)</span><span class="k">new</span><span class="w"> </span><span class="n">ArticlesDaoPlainJdbc</span><span class="p">(</span><span class="n">driverClassName</span><span class="p">,</span><span class="n">url</span><span class="p">,</span><span class="n">user</span><span class="p">,</span><span class="n">pwd</span><span class="p">);</span>
 <a id="__codelineno-11-10" name="__codelineno-11-10" href="#__codelineno-11-10"></a><span class="w">    </span><span class="p">...</span>
 <a id="__codelineno-11-11" name="__codelineno-11-11" href="#__codelineno-11-11"></a><span class="w">    </span><span class="p">}</span>
@@ -1036,17 +1039,17 @@
 <a id="__codelineno-11-15" name="__codelineno-11-15" href="#__codelineno-11-15"></a><span class="w">    </span><span class="p">}</span>
 <a id="__codelineno-11-16" name="__codelineno-11-16" href="#__codelineno-11-16"></a><span class="p">}</span>
 </code></pre></div>
-<p>Se supone que la clase [ArticlesDaoPlainJdbc] debe implementar la interfaz [IArticlesDao] aquí:</p>
+<p>Se supone que la clase [ArticlesDaoPlainJdbc] implementa aquí una interfaz [IArticlesDao]:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a><span class="k">public</span><span class="w"> </span><span class="k">class</span><span class="w"> </span><span class="nc">ArticlesDaoPlainJdbc</span><span class="w"> </span><span class="n">implements</span><span class="w"> </span><span class="n">IArticlesDao</span><span class="w"> </span><span class="p">{...}</span>
 </code></pre></div>
-<p>Para crear el singleton [IArticlesDao] necesario para que la clase funcione, su constructor utiliza explícitamente el nombre de la clase que implementa la interfaz [IArticlesDao]:</p>
+<p>Para crear el singleton de tipo [IArticlesDao] necesario para el funcionamiento de la clase, el constructor de esta utiliza explícitamente el nombre de la clase de implementación de la interfaz [IArticlesDao]:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a>articlesDao =(IArticlesDao) new ArticlesDaoPlainJdbc(...);
 </code></pre></div>
-<p>Por lo tanto, tenemos una <strong>dependencia codificada en el nombre de la clase en el código</strong>. Si la clase que implementa la interfaz [IArticlesDao] cambiara, <strong>habría que modificar</strong> el código del constructor anterior. Tenemos las siguientes relaciones entre los objetos:</p>
-<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/100000000000059800000176CCEEEBCB.png" width="680" height="178" style="display:inline-block; margin:4px;width:17.997cm;height:4.701cm;" class="odt-zoomable" data-zoom-src="images/100000000000059800000176CCEEEBCB.png" /></td></tr></table>
+<p>Por lo tanto, existe una <strong>dependencia rígida en el código respecto al nombre de la clase</strong>. Si la clase de implementación de la interfaz [IArticlesDao] llegara a cambiar, <strong>habría que modificar</strong> el código del constructor anterior. Existen las siguientes relaciones entre los objetos:</p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/100000000000059800000176CCEEEBCB.png" width="680" height="178" style="display:inline-block; margin:4px;width:17.997cm;height:4.701cm;" class="odt-zoomable" data-zoom-src="images/100000000000059800000176CCEEEBCB.png" /></td></tr></table>
 
-<p>La propia clase [ArticlesManagerWithDataBase] toma la iniciativa de crear el objeto [ArticlesDaoPlainJdbc] que necesita. Volviendo al término «inversión de control», podemos decir que es ella la que tiene el «control» para crear el objeto que necesita.</p>
-<p>Si tuviéramos que escribir una clase de prueba JUnit para la clase [ArticlesManagerWithDataBase], podría tener un aspecto similar a este:</p>
+<p>La clase [ArticlesManagerWithDataBase] toma por sí misma la iniciativa de crear el objeto [ArticlesDaoPlainJdbc] que necesita. Volviendo al término «inversión de control», diremos que es ella quien tiene el «control» para crear el objeto que necesita.</p>
+<p>Si tuviéramos que escribir una clase de prueba JUnit de la clase [ArticlesManagerWithDataBase], podríamos tener algo como lo siguiente:</p>
 <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-14-1"> 1</a></span>
 <span class="normal"><a href="#__codelineno-14-2"> 2</a></span>
 <span class="normal"><a href="#__codelineno-14-3"> 3</a></span>
@@ -1056,19 +1059,19 @@
 <span class="normal"><a href="#__codelineno-14-7"> 7</a></span>
 <span class="normal"><a href="#__codelineno-14-8"> 8</a></span>
 <span class="normal"><a href="#__codelineno-14-9"> 9</a></span>
-<span class="normal"><a href="#__codelineno-14-10">10</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-14-1" name="__codelineno-14-1"></a><span class="k">public</span><span class="w"> </span><span class="k">class</span><span class="w"> </span><span class="nc">TestArticlesManagerWithDataBase</span><span class="w"> </span><span class="n">extends</span><span class="w"> </span><span class="n">TestCase</span><span class="w"> </span><span class="p">{</span>
-<a id="__codelineno-14-2" name="__codelineno-14-2"></a><span class="w">    </span><span class="c1">// an instance of the business class under test</span>
-<a id="__codelineno-14-3" name="__codelineno-14-3"></a><span class="w">    </span><span class="k">private</span><span class="w"> </span><span class="n">IArticlesManager</span><span class="w"> </span><span class="n">articlesManager</span><span class="p">;</span>
+<span class="normal"><a href="#__codelineno-14-10">10</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-14-1" name="__codelineno-14-1"></a><span class="kd">public</span><span class="w"> </span><span class="kd">class</span> <span class="nc">TestArticlesManagerWithDataBase</span><span class="w"> </span><span class="kd">extends</span><span class="w"> </span><span class="n">TestCase</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-14-2" name="__codelineno-14-2"></a><span class="w">    </span><span class="c1">// una instancia de la clase de negocio bajo prueba</span>
+<a id="__codelineno-14-3" name="__codelineno-14-3"></a><span class="w">    </span><span class="kd">private</span><span class="w"> </span><span class="n">IArticlesManager</span><span class="w"> </span><span class="n">articlesManager</span><span class="p">;</span>
 <a id="__codelineno-14-4" name="__codelineno-14-4"></a>
-<a id="__codelineno-14-5" name="__codelineno-14-5"></a><span class="w">    </span><span class="k">protected</span><span class="w"> </span><span class="k">void</span><span class="w"> </span><span class="nf">setUp</span><span class="p">()</span><span class="w"> </span><span class="n">throws</span><span class="w"> </span><span class="n">Exception</span><span class="w"> </span><span class="p">{</span>
-<a id="__codelineno-14-6" name="__codelineno-14-6"></a><span class="w">        </span><span class="c1">// creates an instance of the business class under test</span>
+<a id="__codelineno-14-5" name="__codelineno-14-5"></a><span class="w">    </span><span class="kd">protected</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">setUp</span><span class="p">()</span><span class="w"> </span><span class="kd">throws</span><span class="w"> </span><span class="n">Exception</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-14-6" name="__codelineno-14-6"></a><span class="w">        </span><span class="c1">// crea una instancia de la clase de negocio bajo prueba</span>
 <a id="__codelineno-14-7" name="__codelineno-14-7"></a><span class="w">        </span><span class="n">articlesManager</span><span class="w"> </span><span class="o">=</span>
 <a id="__codelineno-14-8" name="__codelineno-14-8"></a><span class="w">            </span><span class="p">(</span><span class="n">IArticlesManager</span><span class="p">)</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">ArticlesManagerWithDataBase</span><span class="p">(</span><span class="s">&quot;org.firebirdsql.jdbc.FBDriver&quot;</span><span class="p">,</span>
 <a id="__codelineno-14-9" name="__codelineno-14-9"></a><span class="w">                </span><span class="s">&quot;jdbc:firebirdsql:localhost/3050:d:/databases/dbarticles.gdb&quot;</span><span class="p">,</span><span class="s">&quot;someone&quot;</span><span class="p">,</span><span class="s">&quot;somepassword&quot;</span><span class="p">);</span>
 <a id="__codelineno-14-10" name="__codelineno-14-10"></a><span class="w">    </span><span class="p">}</span>
 </code></pre></div></td></tr></table></div>
-<p>La clase de prueba crea una instancia de la clase de negocio [ArticlesManagerWithDataBase], que a su vez crea una instancia de la clase de acceso a datos [ArticlesDaoPlainJdbc] en su constructor.</p>
-<p>La solución de Spring elimina la necesidad de que la clase de negocio [ArticlesManagerWithDataBase] conozca el nombre [ArticlesDaoPlainJdbc] de la clase de acceso a datos que requiere. Esto permite cambiar la clase sin modificar el código Java de la clase de negocio. Spring permite la creación simultánea de ambos singletons: uno para la capa de acceso a datos y otro para la capa de negocio. El archivo de configuración de Spring definirá un nuevo bean:</p>
+<p>La clase de prueba crea una instancia de la clase de negocio [ArticlesManagerWithDataBase], que a su vez crea, en su constructor, una instancia de la clase de acceso a datos [ArticlesDaoPlainJdbc].</p>
+<p>La solución con Spring eliminará la necesidad de que la clase de negocio [ArticlesManagerWithDataBase] conozca el nombre [ArticlesDaoPlainJdbc] de la clase de acceso a datos que necesita. Esto permitirá cambiarlo sin modificar el código Java de la clase de negocio. Spring permitirá crear al mismo tiempo los dos singletons, el de la capa de acceso a datos y el de la capa de negocio. El archivo de configuración de Spring definirá un nuevo bean:</p>
 <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-15-1"> 1</a></span>
 <span class="normal"><a href="#__codelineno-15-2"> 2</a></span>
 <span class="normal"><a href="#__codelineno-15-3"> 3</a></span>
@@ -1095,7 +1098,7 @@
 <span class="normal"><a href="#__codelineno-15-24">24</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-15-1" name="__codelineno-15-1"></a><span class="cp">&lt;?xml version=&quot;1.0&quot; encoding=&quot;UTF-8&quot;?&gt;</span>
 <a id="__codelineno-15-2" name="__codelineno-15-2"></a><span class="cp">&lt;!DOCTYPE beans SYSTEM &quot;http://www.springframework.org/dtd/spring-beans.dtd&quot;&gt;</span>
 <a id="__codelineno-15-3" name="__codelineno-15-3"></a><span class="nt">&lt;beans&gt;</span>
-<a id="__codelineno-15-4" name="__codelineno-15-4"></a><span class="w">     </span><span class="cm">&lt;!-- data access class --&gt;</span>
+<a id="__codelineno-15-4" name="__codelineno-15-4"></a><span class="w">     </span><span class="cm">&lt;!-- la clase de acceso a los datos --&gt;</span>
 <a id="__codelineno-15-5" name="__codelineno-15-5"></a><span class="w">    </span><span class="nt">&lt;bean</span><span class="w"> </span><span class="na">id=</span><span class="s">&quot;articlesDao&quot;</span><span class="w"> </span><span class="na">class=</span><span class="s">&quot;istia.st.articles.dao.ArticlesDaoPlainJdbc&quot;</span><span class="nt">&gt;</span>
 <a id="__codelineno-15-6" name="__codelineno-15-6"></a><span class="w">        </span><span class="nt">&lt;constructor-arg</span><span class="w"> </span><span class="na">index=</span><span class="s">&quot;0&quot;</span><span class="nt">&gt;</span>
 <a id="__codelineno-15-7" name="__codelineno-15-7"></a><span class="w">            </span><span class="nt">&lt;value&gt;</span>org.firebirdsql.jdbc.FBDriver<span class="nt">&lt;/value&gt;</span>
@@ -1117,7 +1120,7 @@
 <a id="__codelineno-15-23" name="__codelineno-15-23"></a><span class="w">    </span><span class="nt">&lt;/bean&gt;</span>
 <a id="__codelineno-15-24" name="__codelineno-15-24"></a><span class="nt">&lt;/beans&gt;</span>
 </code></pre></div></td></tr></table></div>
-<p>La nueva característica es el bean que define el singleton de la clase de negocio que se va a crear:</p>
+<p>La novedad reside en el bean que define el singleton de la clase de negocio que se va a crear:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-16-1" name="__codelineno-16-1" href="#__codelineno-16-1"></a>    &lt;bean id=&quot;articlesManager&quot; class=&quot;istia.st.articles.domain.ArticlesManagerWithDataBase&quot;&gt;
 <a id="__codelineno-16-2" name="__codelineno-16-2" href="#__codelineno-16-2"></a>        &lt;property name=&quot;articlesDao&quot;&gt;
 <a id="__codelineno-16-3" name="__codelineno-16-3" href="#__codelineno-16-3"></a>            &lt;ref bean=&quot;articlesDao&quot;/&gt;
@@ -1125,9 +1128,9 @@
 <a id="__codelineno-16-5" name="__codelineno-16-5" href="#__codelineno-16-5"></a>    &lt;/bean&gt;
 </code></pre></div>
 <ol>
-  <li>Se define la clase que implementa el bean [articlesManager]: [ArticlesManagerWithDataBase]
+  <li>se define la clase que implementa el bean [articlesManager]: [ArticlesManagerWithDataBase]
   </li>
-  <li>Al campo [articlesDao] del bean se le asigna un valor mediante la etiqueta<b> &lt;property name=&quot;articlesDao&quot;&gt;</b>. Este es el campo definido en la clase [ArticlesManagerWithDataBase]:
+  <li>el campo [articlesDao] del bean recibe un valor mediante la etiqueta <b>&lt;property name=&quot;articlesDao&quot;&gt;</b>. Se trata del campo definido en la clase [ArticlesManagerWithDataBase]:
   </li>
 </ol>
 
@@ -1144,7 +1147,7 @@
 <span class="normal"><a href="#__codelineno-17-11">11</a></span>
 <span class="normal"><a href="#__codelineno-17-12">12</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-17-1" name="__codelineno-17-1"></a><span class="k">public</span><span class="w"> </span><span class="k">class</span><span class="w"> </span><span class="nc">ArticlesManagerWithDataBase</span><span class="w"> </span><span class="n">implements</span><span class="w"> </span><span class="n">IArticlesManager</span><span class="w"> </span><span class="p">{</span>
 <a id="__codelineno-17-2" name="__codelineno-17-2"></a>
-<a id="__codelineno-17-3" name="__codelineno-17-3"></a><span class="w">  </span><span class="c1">// data access interface</span>
+<a id="__codelineno-17-3" name="__codelineno-17-3"></a><span class="w">  </span><span class="c1">// interfaz de acceso a datos</span>
 <a id="__codelineno-17-4" name="__codelineno-17-4"></a><span class="w">  </span><span class="k">private</span><span class="w"> </span><span class="n">IArticlesDao</span><span class="w"> </span><span class="n">articlesDao</span><span class="p">;</span>
 <a id="__codelineno-17-5" name="__codelineno-17-5"></a>
 <a id="__codelineno-17-6" name="__codelineno-17-6"></a><span class="w">  </span><span class="k">public</span><span class="w"> </span><span class="n">IArticlesDao</span><span class="w"> </span><span class="nf">getArticlesDao</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
@@ -1155,7 +1158,7 @@
 <a id="__codelineno-17-11" name="__codelineno-17-11"></a><span class="w">    </span><span class="k">this</span><span class="p">.</span><span class="n">articlesDao</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">articlesDao</span><span class="p">;</span>
 <a id="__codelineno-17-12" name="__codelineno-17-12"></a><span class="w">  </span><span class="p">}</span>
 </code></pre></div></td></tr></table></div>
-<p>Para que Spring y su etiqueta &lt;property&gt; inicialicen el campo [articlesDao], este debe cumplir con el estándar JavaBean y debe existir un método [setArticlesDao] para inicializar el campo [articlesDao]. Ten en cuenta que el nombre del método se deriva precisamente del nombre del campo. Del mismo modo, suele haber un método [get...] para recuperar el valor del campo. En este caso, es el método [getArticlesDao]. En esta nueva versión, la clase [ArticlesManagerWithDataBase] <strong>ya no tiene un constructor</strong>. Ya no lo necesita.</p>
+<p>Para que Spring pueda inicializar el campo [articlesDao] mediante su etiqueta &lt;property&gt;, el campo debe cumplir con la norma JavaBean y debe existir un método [setArticlesDao] para inicializar el campo [articlesDao]. Cabe destacar que el nombre del método se deriva de forma muy precisa del nombre del campo. Paralelamente, suele existir un método [get...] para obtener el valor del campo. En este caso, se trata del método [getArticlesDao]. En esta nueva versión, la clase [ArticlesManagerWithDataBase] <strong>ya no tiene constructor</strong>. Ya no lo necesita.</p>
 <ul>
   <li>El valor que Spring asignará al campo [articlesDao] es el del bean [articlesDao] definido en su archivo de configuración:
   </li>
@@ -1173,11 +1176,11 @@
 <a id="__codelineno-19-4" name="__codelineno-19-4" href="#__codelineno-19-4"></a><span class="w">    </span><span class="o">&lt;</span><span class="err">/bean&gt;</span>
 </code></pre></div>
 <ul>
-  <li>Cuando Spring construya el singleton [ArticlesManagerWithDataBase], también creará el singleton [ArticlesDaoPlainJdbc]:
+  <li>cuando Spring construya el singleton [ArticlesManagerWithDataBase], también creará el singleton [ArticlesDaoPlainJdbc]:
     <ul>
       <li>Spring establecerá un gráfico de dependencias de los beans y verá que el bean [articlesManager] depende del bean [articlesDao]
       </li>
-      <li>construirá el bean [articlesDao], es decir, un objeto de tipo [ArticlesDaoPlainJdbc]
+      <li>creará el bean [articlesDao], es decir, un objeto de tipo [ArticlesDaoPlainJdbc]
       </li>
       <li>luego creará el bean [articlesManager] de tipo [ArticlesManagerWithDataBase]
       </li>
@@ -1185,7 +1188,7 @@
   </li>
 </ul>
 
-<p>Ahora imaginemos una prueba JUnit para la clase [ArticlesManagerWithDataBase]. Podría tener el siguiente aspecto:</p>
+<p>Imaginemos ahora una prueba JUnit para la clase [ArticlesManagerWithDataBase]. Podría tener el siguiente aspecto:</p>
 <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-20-1"> 1</a></span>
 <span class="normal"><a href="#__codelineno-20-2"> 2</a></span>
 <span class="normal"><a href="#__codelineno-20-3"> 3</a></span>
@@ -1196,34 +1199,34 @@
 <span class="normal"><a href="#__codelineno-20-8"> 8</a></span>
 <span class="normal"><a href="#__codelineno-20-9"> 9</a></span>
 <span class="normal"><a href="#__codelineno-20-10">10</a></span>
-<span class="normal"><a href="#__codelineno-20-11">11</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-20-1" name="__codelineno-20-1"></a><span class="k">public</span><span class="w"> </span><span class="k">class</span><span class="w"> </span><span class="nc">TestSpringArticlesManagerWithDataBase</span><span class="w"> </span><span class="n">extends</span><span class="w"> </span><span class="n">TestCase</span><span class="w"> </span><span class="p">{</span>
-<a id="__codelineno-20-2" name="__codelineno-20-2"></a><span class="w">    </span><span class="c1">// test business class [ArticlesManagerWithDataBase]</span>
+<span class="normal"><a href="#__codelineno-20-11">11</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-20-1" name="__codelineno-20-1"></a><span class="kd">public</span><span class="w"> </span><span class="kd">class</span> <span class="nc">TestSpringArticlesManagerWithDataBase</span><span class="w"> </span><span class="kd">extends</span><span class="w"> </span><span class="n">TestCase</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-20-2" name="__codelineno-20-2"></a><span class="w">    </span><span class="c1">// prueba la clase de negocio [ArticlesManagerWithDataBase]</span>
 <a id="__codelineno-20-3" name="__codelineno-20-3"></a>
-<a id="__codelineno-20-4" name="__codelineno-20-4"></a><span class="w">    </span><span class="c1">// an instance of the business class under test</span>
-<a id="__codelineno-20-5" name="__codelineno-20-5"></a><span class="w">    </span><span class="k">private</span><span class="w"> </span><span class="n">IArticlesManager</span><span class="w"> </span><span class="n">articlesManager</span><span class="p">;</span>
+<a id="__codelineno-20-4" name="__codelineno-20-4"></a><span class="w">    </span><span class="c1">// una instancia de la clase de negocio bajo prueba</span>
+<a id="__codelineno-20-5" name="__codelineno-20-5"></a><span class="w">    </span><span class="kd">private</span><span class="w"> </span><span class="n">IArticlesManager</span><span class="w"> </span><span class="n">articlesManager</span><span class="p">;</span>
 <a id="__codelineno-20-6" name="__codelineno-20-6"></a>
-<a id="__codelineno-20-7" name="__codelineno-20-7"></a><span class="w">    </span><span class="k">protected</span><span class="w"> </span><span class="k">void</span><span class="w"> </span><span class="nf">setUp</span><span class="p">()</span><span class="w"> </span><span class="n">throws</span><span class="w"> </span><span class="n">Exception</span><span class="w"> </span><span class="p">{</span>
-<a id="__codelineno-20-8" name="__codelineno-20-8"></a><span class="w">      </span><span class="c1">// retrieves a data access instance</span>
+<a id="__codelineno-20-7" name="__codelineno-20-7"></a><span class="w">    </span><span class="kd">protected</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">setUp</span><span class="p">()</span><span class="w"> </span><span class="kd">throws</span><span class="w"> </span><span class="n">Exception</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-20-8" name="__codelineno-20-8"></a><span class="w">      </span><span class="c1">// recupera una instancia de acceso a datos</span>
 <a id="__codelineno-20-9" name="__codelineno-20-9"></a><span class="w">      </span><span class="n">articlesManager</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="n">IArticlesManager</span><span class="p">)</span><span class="w"> </span><span class="p">(</span><span class="k">new</span><span class="w"> </span><span class="n">XmlBeanFactory</span><span class="p">(</span><span class="k">new</span><span class="w"> </span><span class="n">ClassPathResource</span><span class="p">(</span>
-<a id="__codelineno-20-10" name="__codelineno-20-10"></a><span class="w">          </span><span class="s">&quot;springArticlesManagerWithDataBase.xml&quot;</span><span class="p">))).</span><span class="n">getBean</span><span class="p">(</span><span class="s">&quot;articlesManager&quot;</span><span class="p">);</span>
+<a id="__codelineno-20-10" name="__codelineno-20-10"></a><span class="w">          </span><span class="s">&quot;springArticlesManagerWithDataBase.xml&quot;</span><span class="p">))).</span><span class="na">getBean</span><span class="p">(</span><span class="s">&quot;articlesManager&quot;</span><span class="p">);</span>
 <a id="__codelineno-20-11" name="__codelineno-20-11"></a><span class="w">    </span><span class="p">}</span>
 </code></pre></div></td></tr></table></div>
 <p>Sigamos el proceso de creación de los dos singletons definidos en el archivo Spring denominado [springArticlesManagerWithDataBase.xml]. </p>
 <ul>
-  <li>El método [setUp] anterior solicita una referencia al bean denominado [articlesManager]
+  <li>El método [setUp] anterior solicita una referencia del bean denominado [articlesManager]
   </li>
-  <li>Spring consulta su archivo de configuración y encuentra el bean [articlesManager]. Si ya se ha creado, simplemente devuelve una referencia al objeto (singleton); de lo contrario, lo crea.
+  <li>Spring consulta su archivo de configuración y encuentra el bean [articlesManager]. Si ya está creado, se limita a devolver una referencia al objeto (singleton); de lo contrario, lo crea.
   </li>
-  <li>Spring detecta la dependencia del bean [articlesManager] respecto al bean [articlesDao]. Por lo tanto, crea el singleton [articlesDao] de tipo [ArticlesDaoPlainJdbc] si aún no se ha creado (como singleton).
+  <li>Spring detecta la dependencia del bean [articlesManager] respecto al bean [articlesDao]. Por lo tanto, crea el singleton [articlesDao] de tipo [ArticlesDaoPlainJdbc] si este aún no se ha creado (singleton).
   </li>
   <li>Crea el singleton [articlesManager] de tipo [ArticlesManagerWithDataBase]
   </li>
 </ul>
 
-<p>Este mecanismo podría representarse gráficamente de la siguiente manera:</p>
-<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/10000000000004C7000001DEC310E746.png" width="612" height="239" style="display:inline-block; margin:4px;width:16.18cm;height:6.324cm;" class="odt-zoomable" data-zoom-src="images/10000000000004C7000001DEC310E746.png" /></td></tr></table>
+<p>Este mecanismo podría esquematizarse de la siguiente manera:</p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/10000000000004C7000001DEC310E746.png" width="612" height="239" style="display:inline-block; margin:4px;width:16.18cm;height:6.324cm;" class="odt-zoomable" data-zoom-src="images/10000000000004C7000001DEC310E746.png" /></td></tr></table>
 
-<p>Recordemos la estructura básica de la clase [ArticlesManagerWithDataBase]:</p>
+<p>Recordemos el esqueleto de la clase [ArticlesManagerWithDataBase]:</p>
 <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-21-1"> 1</a></span>
 <span class="normal"><a href="#__codelineno-21-2"> 2</a></span>
 <span class="normal"><a href="#__codelineno-21-3"> 3</a></span>
@@ -1237,7 +1240,7 @@
 <span class="normal"><a href="#__codelineno-21-11">11</a></span>
 <span class="normal"><a href="#__codelineno-21-12">12</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-21-1" name="__codelineno-21-1"></a><span class="k">public</span><span class="w"> </span><span class="k">class</span><span class="w"> </span><span class="nc">ArticlesManagerWithDataBase</span><span class="w"> </span><span class="n">implements</span><span class="w"> </span><span class="n">IArticlesManager</span><span class="w"> </span><span class="p">{</span>
 <a id="__codelineno-21-2" name="__codelineno-21-2"></a>
-<a id="__codelineno-21-3" name="__codelineno-21-3"></a><span class="w">  </span><span class="c1">// data access interface</span>
+<a id="__codelineno-21-3" name="__codelineno-21-3"></a><span class="w">  </span><span class="c1">// interfaz de acceso a datos</span>
 <a id="__codelineno-21-4" name="__codelineno-21-4"></a><span class="w">  </span><span class="k">private</span><span class="w"> </span><span class="n">IArticlesDao</span><span class="w"> </span><span class="n">articlesDao</span><span class="p">;</span>
 <a id="__codelineno-21-5" name="__codelineno-21-5"></a>
 <a id="__codelineno-21-6" name="__codelineno-21-6"></a><span class="w">  </span><span class="k">public</span><span class="w"> </span><span class="n">IArticlesDao</span><span class="w"> </span><span class="nf">getArticlesDao</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
@@ -1248,8 +1251,8 @@
 <a id="__codelineno-21-11" name="__codelineno-21-11"></a><span class="w">    </span><span class="k">this</span><span class="p">.</span><span class="n">articlesDao</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">articlesDao</span><span class="p">;</span>
 <a id="__codelineno-21-12" name="__codelineno-21-12"></a><span class="w">  </span><span class="p">}</span>
 </code></pre></div></td></tr></table></div>
-<p>Una vez que Spring ha terminado de construir los singletons, tenemos un objeto de tipo [ArticlesManagerWithDataBase] cuyo campo [articlesDao] se inicializa sin que él lo sepa. Decimos que hemos inyectado una dependencia en el objeto [ArticlesManagerWithDataBase]. También decimos que hemos invertido el control: ya no es el objeto [ArticlesManagerWithDataBase] el que toma la iniciativa de crear el objeto que implementa la interfaz [IArticlesDao] que necesita; sino que es la aplicación de nivel superior (cuando se inicializa) la que se encarga de crear todos los objetos que necesita gestionando sus interdependencias.</p>
-<p>La principal ventaja de configurar el singleton [ArticlesManagerWithDataBase] a través de un archivo Spring es que ahora podemos cambiar la clase de implementación correspondiente al campo [articlesDao] de la clase [ArticlesManagerWithDataBase] sin modificar su código. Todo lo que tenemos que hacer es cambiar el nombre de la clase en la definición del bean [articlesDao] en el archivo Spring:</p>
+<p>Al finalizar la construcción de los singletons por parte de Spring, tenemos un objeto de tipo [ArticlesManagerWithDataBase] cuyo campo [articlesDao] se ha inicializado sin que él sepa cómo. Se dice que se ha inyectado una dependencia en el objeto [ArticlesManagerWithDataBase]. También se dice que se ha invertido el control: ya no es el objeto [ArticlesManagerWithDataBase] el que toma la iniciativa de crear por sí mismo el objeto que implementa la interfaz [IArticlesDao] que necesita, sino que es la aplicación al más alto nivel (cuando se inicializa) la que se encarga de crear todos los objetos que necesita, gestionando las dependencias entre ellos.</p>
+<p>La principal ventaja de configurar el singleton [ArticlesManagerWithDataBase] mediante un archivo Spring es que ahora se puede cambiar la clase de implementación correspondiente al campo [articlesDao] de la clase [ArticlesManagerWithDataBase] sin modificar el código de esta última. Basta con cambiar el nombre de la clase en la definición del bean [articlesDao] en el archivo Spring:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-22-1" name="__codelineno-22-1" href="#__codelineno-22-1"></a>    &lt;bean id=&quot;articlesDao&quot; class=&quot;istia.st.articles.dao.ArticlesDaoPlainJdbc&quot;&gt;
 <a id="__codelineno-22-2" name="__codelineno-22-2" href="#__codelineno-22-2"></a>...
 <a id="__codelineno-22-3" name="__codelineno-22-3" href="#__codelineno-22-3"></a>    &lt;/bean&gt;
@@ -1259,7 +1262,7 @@
 <a id="__codelineno-23-2" name="__codelineno-23-2" href="#__codelineno-23-2"></a>...
 <a id="__codelineno-23-3" name="__codelineno-23-3" href="#__codelineno-23-3"></a>    &lt;/bean&gt;
 </code></pre></div>
-<p>El bean [ArticlesManagerWithDataBase] funcionará con esta nueva clase de acceso a datos sin siquiera darse cuenta.</p>
+<p>El bean [ArticlesManagerWithDataBase] funcionará con esta nueva clase de acceso a datos, sin siquiera saberlo.</p>
 <h2 id="23-spring-ioc-en-la-practica">2.3. <span style="color: #4f81bd">Spring IoC en la práctica</span></h2>
 <h3 id="231-ejemplo-1">2.3.1. <span style="color: #4f81bd">Ejemplo 1</span></h3>
 <p>Consideremos la siguiente clase:</p>
@@ -1305,7 +1308,7 @@
 <a id="__codelineno-24-4" name="__codelineno-24-4"></a><span class="w">  </span><span class="kd">private</span><span class="w"> </span><span class="n">String</span><span class="w"> </span><span class="n">nom</span><span class="p">;</span>
 <a id="__codelineno-24-5" name="__codelineno-24-5"></a><span class="w">  </span><span class="kd">private</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">age</span><span class="p">;</span>
 <a id="__codelineno-24-6" name="__codelineno-24-6"></a>
-<a id="__codelineno-24-7" name="__codelineno-24-7"></a><span class="w">   </span><span class="c1">// person display</span>
+<a id="__codelineno-24-7" name="__codelineno-24-7"></a><span class="w">   </span><span class="c1">// vista de persona</span>
 <a id="__codelineno-24-8" name="__codelineno-24-8"></a><span class="w">  </span><span class="kd">public</span><span class="w"> </span><span class="n">String</span><span class="w"> </span><span class="nf">toString</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
 <a id="__codelineno-24-9" name="__codelineno-24-9"></a><span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="s">&quot;nom=[&quot;</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="k">this</span><span class="p">.</span><span class="na">nom</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="s">&quot;], age=[&quot;</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="k">this</span><span class="p">.</span><span class="na">age</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="s">&quot;]&quot;</span><span class="p">;</span>
 <a id="__codelineno-24-10" name="__codelineno-24-10"></a><span class="w">  </span><span class="p">}</span>
@@ -1337,19 +1340,19 @@
 <a id="__codelineno-24-36" name="__codelineno-24-36"></a><span class="w">  </span><span class="p">}</span>
 <a id="__codelineno-24-37" name="__codelineno-24-37"></a><span class="p">}</span>
 </code></pre></div></td></tr></table></div>
-<p>La clase tiene:</p>
+<p>La clase presenta:</p>
 <ul>
-  <li>dos campos privados, <b>nombre </b>y <b>edad</b>
+  <li>dos campos privados <b>nombre </b>y <b>edad</b>
   </li>
-  <li>métodos getter y setter para estos dos campos
+  <li>los métodos de lectura (get) y de escritura (set) de estos dos campos
   </li>
-  <li>un método <b>toString </b>para recuperar el valor del objeto [Person] como una cadena
+  <li>un método <b>toString </b>para recuperar el valor del objeto [Personne] en forma de cadena de caracteres
   </li>
-  <li>un método <b>init </b>que Spring llamará cuando se cree el objeto, y un método <b>close </b>que se llamará cuando se destruya el objeto
+  <li>un método <b>init </b>que será invocado por Spring al crear el objeto, un método <b>close </b>que será invocado al destruir el objeto
   </li>
 </ul>
 
-<p>Para crear objetos de tipo [Person], utilizaremos el siguiente archivo de Spring:</p>
+<p>Para crear objetos de tipo [Personne], utilizaremos el siguiente archivo Spring:</p>
 <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-25-1"> 1</a></span>
 <span class="normal"><a href="#__codelineno-25-2"> 2</a></span>
 <span class="normal"><a href="#__codelineno-25-3"> 3</a></span>
@@ -1398,15 +1401,15 @@
 </code></pre></div></td></tr></table></div>
 <p>Este archivo se llamará <strong>config.xml</strong>.</p>
 <ul>
-  <li>Define dos beans con las claves respectivas «person1» y «person2» de tipo [Person]
+  <li>Define dos beans con las claves respectivas «persona1» y «persona2» de tipo [Personne]
   </li>
-  <li>Inicializa los campos [name, age] para cada persona
+  <li>Inicializa los campos [nom, age] de cada persona
   </li>
-  <li>Define los métodos que se llamarán durante la construcción inicial del objeto [init-method] y durante la destrucción del objeto [destroy-method]
+  <li>define los métodos que se deben llamar durante la construcción inicial del objeto [init-method] y durante la destrucción del objeto [destroy-method]
   </li>
 </ul>
 
-<p>Para nuestras pruebas, utilizaremos una única clase de prueba JUnit a la que iremos añadiendo métodos sucesivamente. La primera versión de esta clase será la siguiente:</p>
+<p>Para nuestras pruebas, utilizaremos una única clase de prueba JUnit a la que añadiremos métodos sucesivamente. El primer método version de esta clase será el siguiente:</p>
 <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-26-1"> 1</a></span>
 <span class="normal"><a href="#__codelineno-26-2"> 2</a></span>
 <span class="normal"><a href="#__codelineno-26-3"> 3</a></span>
@@ -1444,16 +1447,16 @@
 <a id="__codelineno-26-8" name="__codelineno-26-8"></a>
 <a id="__codelineno-26-9" name="__codelineno-26-9"></a><span class="kd">public</span><span class="w"> </span><span class="kd">class</span> <span class="nc">Tests</span><span class="w"> </span><span class="kd">extends</span><span class="w"> </span><span class="n">TestCase</span><span class="w"> </span><span class="p">{</span>
 <a id="__codelineno-26-10" name="__codelineno-26-10"></a>
-<a id="__codelineno-26-11" name="__codelineno-26-11"></a><span class="w">   </span><span class="c1">// bean factory</span>
+<a id="__codelineno-26-11" name="__codelineno-26-11"></a><span class="w">   </span><span class="c1">// fábrica de judías</span>
 <a id="__codelineno-26-12" name="__codelineno-26-12"></a><span class="w">  </span><span class="kd">private</span><span class="w"> </span><span class="n">ListableBeanFactory</span><span class="w"> </span><span class="n">bf</span><span class="p">;</span>
 <a id="__codelineno-26-13" name="__codelineno-26-13"></a>
-<a id="__codelineno-26-14" name="__codelineno-26-14"></a><span class="w">   </span><span class="c1">// init tests</span>
+<a id="__codelineno-26-14" name="__codelineno-26-14"></a><span class="w">   </span><span class="c1">// pruebas de inicio</span>
 <a id="__codelineno-26-15" name="__codelineno-26-15"></a><span class="w">  </span><span class="kd">public</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">setUp</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
 <a id="__codelineno-26-16" name="__codelineno-26-16"></a><span class="w">    </span><span class="n">bf</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">XmlBeanFactory</span><span class="p">(</span><span class="k">new</span><span class="w"> </span><span class="n">ClassPathResource</span><span class="p">(</span><span class="s">&quot;config.xml&quot;</span><span class="p">));</span>
 <a id="__codelineno-26-17" name="__codelineno-26-17"></a><span class="w">  </span><span class="p">}</span>
 <a id="__codelineno-26-18" name="__codelineno-26-18"></a>
 <a id="__codelineno-26-19" name="__codelineno-26-19"></a><span class="w">  </span><span class="kd">public</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">test1</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
-<a id="__codelineno-26-20" name="__codelineno-26-20"></a><span class="w">    </span><span class="c1">// retrieve [Person] bean keys from the Spring file</span>
+<a id="__codelineno-26-20" name="__codelineno-26-20"></a><span class="w">    </span><span class="c1">// recuperar la clave de frijol [Personne] del archivo Spring</span>
 <a id="__codelineno-26-21" name="__codelineno-26-21"></a><span class="w">    </span><span class="n">Personne</span><span class="w"> </span><span class="n">personne1</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="n">Personne</span><span class="p">)</span><span class="w"> </span><span class="n">bf</span><span class="p">.</span><span class="na">getBean</span><span class="p">(</span><span class="s">&quot;personne1&quot;</span><span class="p">);</span>
 <a id="__codelineno-26-22" name="__codelineno-26-22"></a><span class="w">    </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="s">&quot;personne1=&quot;</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">personne1</span><span class="p">.</span><span class="na">toString</span><span class="p">());</span>
 <a id="__codelineno-26-23" name="__codelineno-26-23"></a><span class="w">    </span><span class="n">Personne</span><span class="w"> </span><span class="n">personne2</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="n">Personne</span><span class="p">)</span><span class="w"> </span><span class="n">bf</span><span class="p">.</span><span class="na">getBean</span><span class="p">(</span><span class="s">&quot;personne2&quot;</span><span class="p">);</span>
@@ -1465,15 +1468,15 @@
 </code></pre></div></td></tr></table></div>
 <p>Comentarios:</p>
 <ul>
-  <li>Para recuperar los beans definidos en el archivo [config.xml], utilizamos un objeto de tipo [ListableBeanFactory]. Existen otros tipos de objetos que permiten acceder a los beans. El objeto [ListableBeanFactory] se obtiene en el método [setUp] de la clase de prueba y se almacena en una variable privada. De este modo, estará disponible para todos los métodos de prueba.
+  <li>para obtener los beans definidos en el archivo [config.xml], utilizamos un objeto de tipo [ListableBeanFactory]. Existen otros tipos de objetos que permiten acceder a los beans. El objeto [ListableBeanFactory] se obtiene en el método [setUp] de la clase de prueba y se almacena en una variable privada. De este modo, estará disponible para todos los métodos de prueba.
   </li>
-  <li>El archivo [config.xml] se colocará en el [ClassPath] de la aplicación, es decir, en uno de los directorios que busca la máquina virtual Java cuando busca una clase a la que hace referencia la aplicación. El objeto [ClassPathResource] se utiliza para buscar un recurso en el [ClassPath] de una aplicación, en este caso el archivo [config.xml].
+  <li>El archivo [config.xml] se colocará en el [ClassPath] de la aplicación, c.a.d, en uno de los directorios explorados por la máquina virtual Java cuando busca una clase a la que hace referencia la aplicación. El objeto [ClassPathResource] sirve para buscar un recurso en el [ClassPath] de una aplicación, en este caso el archivo [config.xml].
   </li>
-  <li>Spring puede utilizar archivos de configuración en diversos formatos. El objeto [XmlBeanFactory] se utiliza para analizar un archivo de configuración en formato XML.
+  <li>Spring puede utilizar archivos de configuración con diversos formatos. El objeto [XmlBeanFactory] permite analizar un archivo de configuración en formato XML.
   </li>
-  <li>El procesamiento de un archivo Spring devuelve un objeto de tipo [ListableBeanFactory], en este caso el objeto <b>bf</b>. Con este objeto, se obtiene un bean identificado por la clave <b>C </b>mediante <b>bf.getBean(C)</b>.
+  <li>La evaluación de un archivo Spring da como resultado un objeto de tipo [ListableBeanFactory], en este caso el objeto <b>bf</b>. Con este objeto, se obtiene un bean identificado por la clave <b>C </b>mediante <b>bf.getBean(C)</b>.
   </li>
-  <li>El método [test1] recupera y muestra los valores de los beans con las claves «person1» y «person2».
+  <li>El método [test1] solicita y muestra el valor de los beans con las claves «personne1» y «personne2».
   </li>
 </ul>
 
@@ -1481,25 +1484,25 @@
 <p><img src="images/10000000000000D5000000D01EFFD79D.png" width="213" height="208" style="width:5.636cm;height:5.503cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/10000000000000D5000000D01EFFD79D.png" /></p>
 <p>Comentarios:</p>
 <ul>
-  <li>La carpeta [src] contiene el código fuente. El código compilado se guardará en una carpeta [bin] que no se muestra aquí.
+  <li>la carpeta [src] contiene los códigos fuente. Los códigos compilados se guardarán en una carpeta [bin] que no se muestra aquí.
   </li>
-  <li>El archivo [config.xml] se encuentra en la raíz de la carpeta [src]. La compilación del proyecto lo copia automáticamente a la carpeta [bin], que forma parte del [ClassPath] de la aplicación. Aquí es donde lo busca el objeto [ClassPathResource].
+  <li>El archivo [config.xml] se encuentra en la raíz de la carpeta [src]. La compilación del proyecto lo copia automáticamente en la carpeta [bin], que forma parte de la carpeta [ClassPath] de la aplicación. Es ahí donde lo busca el objeto [ClassPathResource].
   </li>
-  <li>La carpeta [lib] contiene tres bibliotecas Java que requiere la aplicación:
+  <li>La carpeta [lib] contiene tres bibliotecas Java necesarias para la aplicación:
     <ol>
         <ul>
-          <li><b>commons-logging.jar </b>y <b>spring-core.jar </b>para las clases de Spring
+          <li><b>commons-logging.jar </b>y <b>spring-core.jar </b>para las clases Spring
           </li>
           <li><b>junit.jar </b>para las clases JUnit
           </li>
         </ul>
     </ol>
   </li>
-  <li>La carpeta [lib] también forma parte del [ClassPath] de la aplicación
+  <li>la carpeta [lib] también forma parte del [ClassPath] de la aplicación
   </li>
 </ul>
 
-<p>Al ejecutar el método [test1] de la prueba JUnit se obtienen los siguientes resultados:</p>
+<p>La ejecución del método [test1] de la prueba JUnit da los siguientes resultados:</p>
 <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-27-1"> 1</a></span>
 <span class="normal"><a href="#__codelineno-27-2"> 2</a></span>
 <span class="normal"><a href="#__codelineno-27-3"> 3</a></span>
@@ -1524,17 +1527,17 @@
 </code></pre></div></td></tr></table></div>
 <p>Comentarios:</p>
 <ul>
-  <li>Spring registra una serie de eventos utilizando la biblioteca [commons-logging.jar]. Estos registros nos ayudan a comprender mejor cómo funciona Spring.
+  <li>Spring registra una serie de eventos mediante la biblioteca [commons-logging.jar]. Estos registros nos permiten comprender mejor el funcionamiento de Spring.
   </li>
-  <li>Se ha cargado el archivo [config.xml] y, a continuación, se ha procesado
+  <li>El archivo [config.xml] se ha cargado y, a continuación, se ha procesado
   </li>
-  <li>La operación*
+  <li>la operación*
   </li>
 </ul>
 
 <div class="highlight"><pre><span></span><code><a id="__codelineno-28-1" name="__codelineno-28-1" href="#__codelineno-28-1"></a>Personne personne1 = (Personne) bf.getBean(&quot;personne1&quot;);
 </code></pre></div>
-<p>obligó a crear el bean [person1]. Podemos ver el registro de Spring al respecto. Como habíamos escrito [init-method=&quot;init&quot;] en la definición del bean [person1], se ejecutó el método [init] del objeto [Person] creado. Se muestra el mensaje correspondiente.</p>
+<p>ha forzado la creación del bean [personne1]. Se puede ver el registro de Spring al respecto. Dado que en la definición del bean [personne1] habíamos escrito [init-method=&quot;init&quot;], se ejecutó el método [init] del objeto [Personne] creado. Se muestra el mensaje correspondiente.</p>
 <ul>
   <li>La operación
   </li>
@@ -1542,9 +1545,9 @@
 
 <div class="highlight"><pre><span></span><code><a id="__codelineno-29-1" name="__codelineno-29-1" href="#__codelineno-29-1"></a><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="s">&quot;personne1=&quot;</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">personne1</span><span class="p">.</span><span class="na">toString</span><span class="p">());</span>
 </code></pre></div>
-<p>mostró el valor del objeto [Person] creado.</p>
+<p>ha mostrado el valor del objeto [Personne] creado.</p>
 <ul>
-  <li>El mismo fenómeno se produce con el bean clave [person2].
+  <li>El mismo fenómeno se repite para el bean de clave [personne2].
   </li>
   <li>La última operación
   </li>
@@ -1553,15 +1556,15 @@
 <div class="highlight"><pre><span></span><code><a id="__codelineno-30-1" name="__codelineno-30-1" href="#__codelineno-30-1"></a><span class="w">    </span><span class="n">personne2</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="n">Personne</span><span class="p">)</span><span class="w"> </span><span class="n">bf</span><span class="p">.</span><span class="na">getBean</span><span class="p">(</span><span class="s">&quot;personne2&quot;</span><span class="p">);</span>
 <a id="__codelineno-30-2" name="__codelineno-30-2" href="#__codelineno-30-2"></a><span class="w">    </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="s">&quot;personne2=&quot;</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">personne2</span><span class="p">.</span><span class="na">toString</span><span class="p">());</span>
 </code></pre></div>
-<p>no dio lugar a la creación de un nuevo objeto de tipo [Person]. Si hubiera sido así, se habría mostrado el método [init], lo cual no ocurre aquí. Este es el principio <strong>del singleton</strong>. Por defecto, Spring crea solo una única instancia de los beans en su archivo de configuración. Se trata de un servicio de referencia a objetos. Si se le solicita la referencia a un objeto que aún no se ha creado, lo crea y devuelve una referencia. Si el objeto ya se ha creado, Spring simplemente devuelve una referencia al mismo.</p>
+<p>no ha provocado la creación de un nuevo objeto de tipo [Personne]. Si hubiera sido así, se habría mostrado el método [init], lo cual no ocurre aquí. Este es el principio del <strong>singleton</strong>. Spring, por defecto, solo crea una única instancia de los beans de su archivo de configuración. Se trata de un servicio de referencias de objetos. Si se le solicita la referencia de un objeto aún no creado, lo crea y devuelve una referencia. Si el objeto ya ha sido creado, Spring se limita a proporcionar una referencia.</p>
 <ul>
-  <li>Obsérvese que no hay rastro del método [close] del objeto [Person], a pesar de que habíamos escrito [destroy-method=close] en la definición del bean. Es posible que este método solo se ejecute cuando el recolector de basura recupere la memoria ocupada por el objeto. Para cuando esto ocurra, la aplicación ya habrá finalizado, y escribir en la pantalla no tendrá ningún efecto. Por verificar.
+  <li>Se puede observar que no hay rastro alguno del método [close] del objeto [Personne], aunque lo habíamos escrito en la definición de los beans [destroy-method=close]. Es posible que este método solo se ejecute cuando la memoria ocupada por el objeto sea recuperada por el recolector de basura (garbage collector). En el momento en que esto ocurre, la aplicación ya ha finalizado y la escritura en pantalla no tiene ningún efecto. A verificar.
   </li>
 </ul>
 
-<p>Ahora que hemos cubierto los fundamentos de una configuración de Spring, podremos avanzar en nuestras explicaciones un poco más rápido.</p>
+<p>Ahora que ya dominamos los fundamentos de una configuración de Spring, nuestras explicaciones serán un poco más rápidas.</p>
 <h3 id="232-ejemplo-2">2.3.2. <span style="color: #4f81bd">Ejemplo 2</span></h3>
-<p>Consideremos la siguiente clase [Car] nueva:</p>
+<p>Consideremos la siguiente nueva clase [Voiture]:</p>
 <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-31-1"> 1</a></span>
 <span class="normal"><a href="#__codelineno-31-2"> 2</a></span>
 <span class="normal"><a href="#__codelineno-31-3"> 3</a></span>
@@ -1627,7 +1630,7 @@
 <a id="__codelineno-31-5" name="__codelineno-31-5"></a><span class="w">  </span><span class="kd">private</span><span class="w"> </span><span class="n">String</span><span class="w"> </span><span class="n">type</span><span class="p">;</span>
 <a id="__codelineno-31-6" name="__codelineno-31-6"></a><span class="w">  </span><span class="kd">private</span><span class="w"> </span><span class="n">Personne</span><span class="w"> </span><span class="n">propriétaire</span><span class="p">;</span>
 <a id="__codelineno-31-7" name="__codelineno-31-7"></a>
-<a id="__codelineno-31-8" name="__codelineno-31-8"></a><span class="w">   </span><span class="c1">// manufacturers</span>
+<a id="__codelineno-31-8" name="__codelineno-31-8"></a><span class="w">   </span><span class="c1">// fabricantes</span>
 <a id="__codelineno-31-9" name="__codelineno-31-9"></a>
 <a id="__codelineno-31-10" name="__codelineno-31-10"></a><span class="w">  </span><span class="kd">public</span><span class="w"> </span><span class="nf">Voiture</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
 <a id="__codelineno-31-11" name="__codelineno-31-11"></a><span class="w">  </span><span class="p">}</span>
@@ -1680,17 +1683,17 @@
 <a id="__codelineno-31-58" name="__codelineno-31-58"></a>
 <a id="__codelineno-31-59" name="__codelineno-31-59"></a><span class="p">}</span>
 </code></pre></div></td></tr></table></div>
-<p>La clase tiene:</p>
+<p>La clase presenta:</p>
 <ul>
-  <li>tres campos privados: <b>type</b>, <b>make </b>y <b>owner</b>. Estos campos se pueden inicializar y leer mediante los métodos públicos <b>get </b>y <b>set</b>. También se pueden inicializar mediante el constructor<b> Car(String, String, Person)</b>. La clase también tiene un constructor sin argumentos para cumplir con el estándar JavaBean.
+  <li>tres campos privados: <b>tipo</b>, <b>marca </b>y <b>propietario</b>. Estos campos pueden inicializarse y leerse mediante los métodos públicos <b>get </b>y <b>set </b>de la clase. También pueden inicializarse mediante el constructor <b>Coche(tipo, marca, persona)</b>. La clase también cuenta con un constructor sin argumentos para cumplir con la norma JavaBean.
   </li>
-  <li>un método <b>toString </b>para recuperar el valor del objeto [Car] como una cadena
+  <li>un método <b>toString </b>para recuperar el valor del objeto [Voiture] en forma de cadena de caracteres
   </li>
-  <li>un método <b>init </b>que Spring llamará inmediatamente después de crear el objeto, un método <b>close </b>que se llamará cuando se destruya el objeto
+  <li>un método <b>init </b>que será invocado por Spring justo después de la creación del objeto, un método <b>close </b>que será invocado al destruir el objeto
   </li>
 </ul>
 
-<p>Para crear objetos de tipo [Car], utilizaremos el siguiente archivo [<strong>config.xml</strong>] de Spring:</p>
+<p>Para crear objetos de tipo [Voiture], utilizaremos el siguiente archivo Spring [config.xml]:</p>
 <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-32-1"> 1</a></span>
 <span class="normal"><a href="#__codelineno-32-2"> 2</a></span>
 <span class="normal"><a href="#__codelineno-32-3"> 3</a></span>
@@ -1761,7 +1764,7 @@
 <a id="__codelineno-32-34" name="__codelineno-32-34"></a><span class="w">    </span><span class="nt">&lt;/bean&gt;</span>
 <a id="__codelineno-32-35" name="__codelineno-32-35"></a><span class="nt">&lt;/beans&gt;</span>
 </code></pre></div></td></tr></table></div>
-<p>Este archivo añade un bean con la clave «car1» de tipo [Car] a las definiciones anteriores. Para inicializar este bean, podríamos haber escrito:</p>
+<p>Este archivo añade a las definiciones anteriores un bean con la clave «voiture1» de tipo [Voiture]. Para inicializar este bean, se podría haber escrito:</p>
 <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-33-1"> 1</a></span>
 <span class="normal"><a href="#__codelineno-33-2"> 2</a></span>
 <span class="normal"><a href="#__codelineno-33-3"> 3</a></span>
@@ -1786,20 +1789,20 @@
 <a id="__codelineno-33-11" name="__codelineno-33-11"></a>        &lt;/property&gt;
 <a id="__codelineno-33-12" name="__codelineno-33-12"></a>    &lt;/bean&gt;
 </code></pre></div></td></tr></table></div>
-<p>En lugar de elegir el método ya presentado, aquí hemos optado por utilizar el constructor <strong>Car(String, String, Person)</strong> de la clase. Además, el bean [car1] define el método que se llamará durante la construcción inicial del objeto [init-method] y el método que se llamará durante la destrucción del objeto [destroy-method].</p>
+<p>En lugar de optar por este método ya presentado, aquí hemos optado por utilizar el constructor <strong>Coche(String, String, Persona)</strong> de la clase. Por otra parte, el bean [voiture1] define el método que se debe llamar durante la construcción inicial del objeto [init-method] y el que se debe llamar durante la destrucción del objeto [destroy-method].</p>
 <p>Para nuestras pruebas, utilizaremos la clase de prueba JUnit ya presentada, añadiéndole el siguiente método [test2]:</p>
 <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-34-1">1</a></span>
 <span class="normal"><a href="#__codelineno-34-2">2</a></span>
 <span class="normal"><a href="#__codelineno-34-3">3</a></span>
 <span class="normal"><a href="#__codelineno-34-4">4</a></span>
 <span class="normal"><a href="#__codelineno-34-5">5</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-34-1" name="__codelineno-34-1"></a><span class="w">  </span><span class="kd">public</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">test2</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
-<a id="__codelineno-34-2" name="__codelineno-34-2"></a><span class="w">     </span><span class="c1">// recovery of bean [voiture1]</span>
+<a id="__codelineno-34-2" name="__codelineno-34-2"></a><span class="w">     </span><span class="c1">// recuperación de la judía [voiture1]</span>
 <a id="__codelineno-34-3" name="__codelineno-34-3"></a><span class="w">    </span><span class="n">Voiture</span><span class="w"> </span><span class="n">Voiture1</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="n">Voiture</span><span class="p">)</span><span class="w"> </span><span class="n">bf</span><span class="p">.</span><span class="na">getBean</span><span class="p">(</span><span class="s">&quot;voiture1&quot;</span><span class="p">);</span>
 <a id="__codelineno-34-4" name="__codelineno-34-4"></a><span class="w">    </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="s">&quot;Voiture1=&quot;</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">Voiture1</span><span class="p">.</span><span class="na">toString</span><span class="p">());</span>
 <a id="__codelineno-34-5" name="__codelineno-34-5"></a><span class="w">  </span><span class="p">}</span>
 </code></pre></div></td></tr></table></div>
-<p>El método [test2] recupera el bean [car1] y lo muestra.</p>
-<p>La estructura del proyecto Eclipse sigue siendo la misma que en la prueba anterior. Al ejecutar el método [test2] de la prueba JUnit se obtienen los siguientes resultados:</p>
+<p>El método [test2] recupera el bean [voiture1] y lo muestra.</p>
+<p>La estructura del proyecto Eclipse sigue siendo la misma que en la prueba anterior. La ejecución del método [test2] de la prueba JUnit arroja los siguientes resultados:</p>
 <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-35-1"> 1</a></span>
 <span class="normal"><a href="#__codelineno-35-2"> 2</a></span>
 <span class="normal"><a href="#__codelineno-35-3"> 3</a></span>
@@ -1824,23 +1827,23 @@
 </code></pre></div></td></tr></table></div>
 <p>Comentarios:</p>
 <ol>
-  <li>El método [test2] solicita una referencia al bean [car1]
+  <li>el método [test2] solicita una referencia al bean [voiture1]
   </li>
-  <li>Línea 4: Spring comienza a crear el bean [car1] porque este bean aún no se ha creado (singleton)
+  <li>línea 4: Spring inicia la creación del bean [voiture1], ya que este bean aún no se ha creado (singleton)
   </li>
-  <li>Línea 6: dado que el bean [car1] hace referencia al bean [person2], este último bean se crea a su vez
+  <li>línea 6: dado que el bean [voiture1] hace referencia al bean [personne2], este último bean se crea a su vez
   </li>
-  <li>Línea 7: se ha creado el bean [person2]. A continuación, se ejecuta su método [init].
+  <li>línea 7: se ha creado el bean [personne2]. A continuación, se ejecuta su método [init].
   </li>
-  <li>Línea 9: Spring indica que utilizará un constructor para crear el bean [car1]
+  <li>línea 9: Spring indica que va a utilizar un constructor para crear el bean [voiture1]
   </li>
-  <li>Línea 10: se ha creado el bean [car1]. A continuación, se ejecuta su método [init].
+  <li>línea 10: se ha creado el bean [voiture1]. A continuación, se ejecuta su método [init].
   </li>
-  <li>línea 11: el método [test2] muestra el valor del bean [car1]
+  <li>línea 11: el método [test2] muestra el valor del bean [voiture1]
   </li>
 </ol>
-<h3 id="233-ejemplo-3">2.3.3. <span style="color: #4f81bd">Ejemplo 3</span></h3>
-<p>Introducimos la siguiente clase nueva [PersonGroup]:</p>
+<h3 id="233-ejemplo-3">2.3.3. <span style="color: #4f81bd"><strong>Ejemplo 3</strong></span></h3>
+<p>Introducimos la siguiente clase nueva [GroupePersonnes]:</p>
 <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-36-1"> 1</a></span>
 <span class="normal"><a href="#__codelineno-36-2"> 2</a></span>
 <span class="normal"><a href="#__codelineno-36-3"> 3</a></span>
@@ -1908,7 +1911,7 @@
 <a id="__codelineno-36-23" name="__codelineno-36-23"></a><span class="w">    </span><span class="k">this</span><span class="p">.</span><span class="na">groupesDeTravail</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">groupesDeTravail</span><span class="p">;</span>
 <a id="__codelineno-36-24" name="__codelineno-36-24"></a><span class="w">  </span><span class="p">}</span>
 <a id="__codelineno-36-25" name="__codelineno-36-25"></a>
-<a id="__codelineno-36-26" name="__codelineno-36-26"></a><span class="w">   </span><span class="c1">// display</span>
+<a id="__codelineno-36-26" name="__codelineno-36-26"></a><span class="w">   </span><span class="c1">// mostrar</span>
 <a id="__codelineno-36-27" name="__codelineno-36-27"></a><span class="w">  </span><span class="kd">public</span><span class="w"> </span><span class="n">String</span><span class="w"> </span><span class="nf">toString</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
 <a id="__codelineno-36-28" name="__codelineno-36-28"></a><span class="w">    </span><span class="n">String</span><span class="w"> </span><span class="n">liste</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">&quot;membres : &quot;</span><span class="p">;</span>
 <a id="__codelineno-36-29" name="__codelineno-36-29"></a><span class="w">    </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="k">this</span><span class="p">.</span><span class="na">membres</span><span class="p">.</span><span class="na">length</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="o">++</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
@@ -1928,10 +1931,10 @@
 <a id="__codelineno-36-43" name="__codelineno-36-43"></a><span class="p">}</span>
 </code></pre></div></td></tr></table></div>
 <p>Sus dos miembros privados son:</p>
-<p><strong>miembros</strong>: una matriz de personas que son miembros del grupo</p>
-<p><strong>workGroups</strong>: un diccionario que asocia a una persona con un grupo de trabajo</p>
-<p>Tenga en cuenta que la clase [PeopleGroup] no define un constructor sin argumentos para cumplir con el estándar JavaBean. Recuerde que, en ausencia de cualquier constructor, existe un constructor «por defecto», que es el constructor sin argumentos que no hace nada.</p>
-<p>El objetivo aquí es demostrar cómo Spring permite la inicialización de objetos complejos, como aquellos con campos de matriz o diccionario. Añadimos un nuevo bean al archivo [config.xml] de Spring anterior:</p>
+<p><strong>miembros</strong>: una matriz de personas que forman parte del grupo</p>
+<p><strong>groupesDeTravail</strong>: un diccionario que asigna una persona a un grupo de trabajo</p>
+<p>Cabe señalar aquí que la clase [GroupePersonnes] no define un constructor sin argumentos para cumplir con la norma JavaBean. Recordemos que, en ausencia de cualquier constructor, existe un constructor «por defecto» que es el constructor sin argumentos y que no hace nada.</p>
+<p>Lo que se pretende aquí es mostrar cómo Spring permite inicializar objetos complejos, como los que tienen campos de tipo matriz o diccionario. Añadimos un nuevo bean al archivo Spring [config.xml] anterior:</p>
 <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-37-1"> 1</a></span>
 <span class="normal"><a href="#__codelineno-37-2"> 2</a></span>
 <span class="normal"><a href="#__codelineno-37-3"> 3</a></span>
@@ -1971,9 +1974,9 @@
 <a id="__codelineno-37-19" name="__codelineno-37-19"></a>    &lt;/bean&gt;
 </code></pre></div></td></tr></table></div>
 <ol>
-  <li>La etiqueta &lt;<b>list</b>&gt; te permite inicializar un campo de tipo matriz o uno que implemente la interfaz <b>List </b>con diferentes valores.
+  <li>La etiqueta &lt;<b>list</b>&gt; permite inicializar un campo de tipo matriz o que implemente la interfaz <b>List </b>con diferentes valores.
   </li>
-  <li>La etiqueta &lt;<b>map</b>&gt; te permite hacer lo mismo con un campo que implemente la interfaz <b>Map</b>
+  <li>La etiqueta &lt;<b>map</b>&gt; permite hacer lo mismo con un campo que implemente la interfaz <b>Map</b>
   </li>
 </ol>
 
@@ -1983,13 +1986,13 @@
 <span class="normal"><a href="#__codelineno-38-3">3</a></span>
 <span class="normal"><a href="#__codelineno-38-4">4</a></span>
 <span class="normal"><a href="#__codelineno-38-5">5</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-38-1" name="__codelineno-38-1"></a><span class="w">  </span><span class="kd">public</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">test3</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
-<a id="__codelineno-38-2" name="__codelineno-38-2"></a><span class="w">    </span><span class="c1">// bean retrieval [group1]]</span>
+<a id="__codelineno-38-2" name="__codelineno-38-2"></a><span class="w">    </span><span class="c1">// recuperación de la judía [groupe1]</span>
 <a id="__codelineno-38-3" name="__codelineno-38-3"></a><span class="w">    </span><span class="n">GroupePersonnes</span><span class="w"> </span><span class="n">groupe1</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="n">GroupePersonnes</span><span class="p">)</span><span class="w"> </span><span class="n">bf</span><span class="p">.</span><span class="na">getBean</span><span class="p">(</span><span class="s">&quot;groupe1&quot;</span><span class="p">);</span>
 <a id="__codelineno-38-4" name="__codelineno-38-4"></a><span class="w">    </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="s">&quot;groupe1=&quot;</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">groupe1</span><span class="p">.</span><span class="na">toString</span><span class="p">());</span>
 <a id="__codelineno-38-5" name="__codelineno-38-5"></a><span class="w">  </span><span class="p">}</span>
 </code></pre></div></td></tr></table></div>
 <p>El método [test3] recupera el bean [groupe1] y lo muestra.</p>
-<p>La estructura del proyecto Eclipse sigue siendo la misma que en la prueba anterior. Al ejecutar el método [test3] de la prueba JUnit se obtienen los siguientes resultados:</p>
+<p>La estructura del proyecto Eclipse sigue siendo la misma que en la prueba anterior. La ejecución del método [test3] de la prueba JUnit da los siguientes resultados:</p>
 <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-39-1"> 1</a></span>
 <span class="normal"><a href="#__codelineno-39-2"> 2</a></span>
 <span class="normal"><a href="#__codelineno-39-3"> 3</a></span>
@@ -2016,29 +2019,29 @@
 </code></pre></div></td></tr></table></div>
 <p>Comentarios:</p>
 <ul>
-  <li>El método [test3] solicita una referencia al bean [group1]
+  <li>el método [test3] requiere una referencia al bean [groupe1]
   </li>
-  <li>línea 4: Spring comienza a crear este bean
+  <li>línea 4: Spring inicia la creación de este bean
   </li>
-  <li>Dado que el bean [group1] hace referencia a los beans [person1] y [person2], se crean estos dos beans (líneas 6 y 9) y se ejecutan sus métodos init (líneas 7 y 10)
+  <li>como el bean [groupe1] hace referencia a los beans [personne1] y [personne2], estos dos beans se crean (líneas 6 y 9) y se ejecuta su método init (líneas 7 y 10)
   </li>
-  <li>Línea 11: Se ha creado el bean [group1]. Ahora se ejecuta su método [init].
+  <li>línea 11: se ha creado el bean [groupe1]. Ahora se ejecuta su método [init].
   </li>
-  <li>Línea 12: Visualización solicitada por el método [test3].
+  <li>línea 12: visualización solicitada por el método [test3].
   </li>
 </ul>
 
 <h2 id="24-spring-para-configurar-aplicaciones-web-de-tres-capas">2.4. <span style="color: #4f81bd">Spring para configurar aplicaciones web de tres capas</span></h2>
 <h3 id="241-arquitectura-general-de-la-aplicacion">2.4.1. <span style="color: #4f81bd">Arquitectura general de la aplicación</span></h3>
-<p>Queremos crear una aplicación de tres capas con la siguiente estructura:</p>
-<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/10000000000006400000010355E55B59.png" width="680" height="110" style="display:inline-block; margin:4px;width:17.997cm;height:2.912cm;" class="odt-zoomable" data-zoom-src="images/10000000000006400000010355E55B59.png" /></td></tr></table>
+<p>Queremos construir una aplicación de tres capas con la siguiente estructura:</p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/10000000000006400000010355E55B59.png" width="680" height="110" style="display:inline-block; margin:4px;width:17.997cm;height:2.912cm;" class="odt-zoomable" data-zoom-src="images/10000000000006400000010355E55B59.png" /></td></tr></table>
 
 <ul>
-  <li>Las tres capas serán independientes gracias al uso de interfaces Java
+  <li>las tres capas serán independientes gracias al uso de interfaces Java
   </li>
-  <li>La integración de las tres capas correrá a cargo de Spring
+  <li>la integración de las tres capas se llevará a cabo mediante Spring
   </li>
-  <li>Crearemos paquetes independientes para cada una de las tres capas, a los que llamaremos <b>Control</b>, <b>Domain </b>y <b>Dao</b>. Un paquete adicional contendrá las aplicaciones de prueba.
+  <li>se crearán paquetes separados para cada una de las tres capas, que se denominarán <b>Control</b>, <b>Domain </b>y <b>Dao</b>. Un paquete adicional contendrá las aplicaciones de prueba.
   </li>
 </ul>
 
@@ -2053,12 +2056,12 @@
 <a id="__codelineno-40-5" name="__codelineno-40-5" href="#__codelineno-40-5"></a><span class="p">}</span>
 </code></pre></div>
 <ul>
-  <li>Escribe dos clases, <b>Dao1Impl1 </b>y <b>Dao1Impl2, </b>que implementen la interfaz <b>IDao1</b>. El método <b>Dao1Impl1</b>.<b>doSomethingInDaoLayer </b>devolverá a+b, y el método <b>Dao1Impl2</b>.<b>doSomethingInDaoLayer </b>devolverá a-b.
+  <li>Escriba dos clases <b>Dao1Impl1 </b>y <b>Dao1Impl2 </b>que implementen la interfaz <b>IDao1</b>. El método <b>Dao1Impl1</b>. <b>doSomethingInDaoLayer </b>devolverá a+b y el método <b>Dao1Impl2</b>. <b>doSomethingInDaoLayer </b>devolverá a-b.
   </li>
-  <li>Escribe una clase de prueba JUnit para probar las dos clases anteriores
+  <li>Escribir una clase de prueba JUnit que pruebe las dos clases anteriores
   </li>
 </ul>
-<h3 id="243-la-capa-de-negocio">2.4.3. <span style="color: #4f81bd">La capa de negocio</span></h3>
+<h3 id="243-la-capa-de-negocio">2.4.3. <span style="color: #4f81bd"><strong>La capa de negocio</strong></span></h3>
 <p>La capa de negocio implementará la siguiente interfaz:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-41-1" name="__codelineno-41-1" href="#__codelineno-41-1"></a><span class="kn">package</span><span class="w"> </span><span class="nn">istia.st.demo.domain</span><span class="p">;</span>
 <a id="__codelineno-41-2" name="__codelineno-41-2" href="#__codelineno-41-2"></a>
@@ -2067,9 +2070,9 @@
 <a id="__codelineno-41-5" name="__codelineno-41-5" href="#__codelineno-41-5"></a><span class="p">}</span>
 </code></pre></div>
 <ul>
-  <li>Escribe dos clases, <b>Domain1Impl1 </b>y <b>Domain1Impl2, </b>que implementen la interfaz <b>IDomain1</b>. Estas clases tendrán un constructor que toma un parámetro de tipo <b>IDao1</b>. El método<b> Domain1Impl1.doSomethingInDomainLayer </b>incrementará a y b en uno, y luego pasará estos dos parámetros al método <b>doSomethingInDaoLayer </b>del objeto <b>IDao1</b> recibido. El método<b> Domain1Impl2.doSomethingInDomainLayer</b>, por su parte, restará uno a a y b antes de hacer lo mismo.
+  <li>Escriba dos clases, <b>Domain1Impl1 </b>y <b>Domain1Impl2, </b>que implementen la interfaz <b>IDomain1</b>. Estas clases tendrán un constructor que reciba como parámetro un objeto de tipo <b>IDao1</b>. El método <b>Domain1Impl1.doSomethingInDomainLayer </b>incrementará a y b en una unidad y, a continuación, pasará estos dos parámetros al método <b>doSomethingInDaoLayer </b>del objeto de tipo <b>IDao1 </b>recibido. El método <b>Domain1Impl2.doSomethingInDomainLayer</b>, por su parte, decrementará a y b en una unidad antes de hacer lo mismo.
   </li>
-  <li>Escribe una clase de prueba JUnit para probar las dos clases anteriores
+  <li>Escribir una clase de prueba JUnit que pruebe las dos clases anteriores
   </li>
 </ul>
 
@@ -2082,24 +2085,24 @@
 <a id="__codelineno-42-5" name="__codelineno-42-5" href="#__codelineno-42-5"></a><span class="p">}</span>
 </code></pre></div>
 <ul>
-  <li>Escribe dos clases, <b>Control1Impl1 </b>y <b>Control1Impl2, </b>que implementen la interfaz <b>IControl1</b>. Estas clases tendrán un constructor que toma un parámetro de tipo <b>IDomain1</b>. El método<b> Control1Impl1.doSomethingInControlLayer </b>incrementará a y b en uno, y luego pasará estos dos parámetros al método <b>doSomethingInDomainLayer </b>del objeto <b>IDomain1</b> recibido. El método<b> Control1Impl2.doSomethingInControlLayer</b>, por su parte, restará uno a a y b antes de hacer lo mismo.
+  <li>Escriba dos clases, <b>Control1Impl1 </b>y <b>Control1Impl2, </b>que implementen la interfaz <b>IControl1</b>. Estas clases tendrán un constructor que reciba un parámetro de tipo <b>IDomain1</b>. El método <b>Control1Impl1.doSomethingInControlLayer </b>incrementará a y b en una unidad y, a continuación, pasará estos dos parámetros al método <b>doSomethingInDomainLayer </b>del objeto de tipo <b>IDomain1 </b>recibido. El método <b>Control11Impl2.doSomethingInControlLayer</b>, por su parte, decrementará a y b en una unidad antes de hacer lo mismo.
   </li>
-  <li>Escribe una clase de prueba JUnit para probar las dos clases anteriores
+  <li>Escribir una clase de prueba JUnit que pruebe las dos clases anteriores
   </li>
 </ul>
 <h3 id="245-integracion-con-spring">2.4.5. <span style="color: #4f81bd">Integración con Spring</span></h3>
 <ul>
-  <li>Escribe un archivo de configuración de Spring que determine qué clases debe utilizar cada una de las tres capas anteriores
+  <li>Escribir un archivo de configuración de Spring que decida qué clases deberá utilizar cada una de las tres capas anteriores
   </li>
-  <li>Escribe una clase de prueba JUnit utilizando diferentes configuraciones de Spring para destacar la flexibilidad de la aplicación
+  <li>Escribir una clase de prueba JUnit que utilice diferentes configuraciones de Spring, con el fin de poner de relieve la flexibilidad de la aplicación escrita
   </li>
-  <li>Escribe una aplicación independiente (método main) que pase dos parámetros a la interfaz <b>IControl1 </b>y muestre el resultado devuelto por la interfaz.
+  <li>Escribir una aplicación autónoma (método main) que pase dos parámetros a la interfaz <b>IControl1 </b>y muestre el resultado devuelto por la interfaz.
   </li>
 </ul>
-<h3 id="246-una-solucion">2.4.6. <span style="color: #4f81bd"><strong><span style="color: #4f81bd">Una solución</span></strong></span></h3>
+<h3 id="246-una-solucion">2.4.6. <span style="color: #4f81bd"><strong>Una solución</strong></span></h3>
 <h4 id="2461-el-proyecto-eclipse">2.4.6.1. <span style="color: #4f81bd">El proyecto Eclipse</span></h4>
 <p><img src="images/10000000000000D8000001AD27411C6F.png" width="216" height="429" style="width:5.713cm;height:11.347cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/10000000000000D8000001AD27411C6F.png" /></p>
-<p>Los archivos de la carpeta [lib] se han añadido a la [ClassPath] del proyecto.</p>
+<p>Los archivos de la carpeta [lib] se han añadido al [ClassPath] del proyecto.</p>
 <h4 id="2462-el-paquete-istiastdemodao">2.4.6.2. <span style="color: #4f81bd">El paquete [istia.st.demo.dao]</span></h4>
 <p>La interfaz:</p>
 <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-43-1">1</a></span>
@@ -2142,7 +2145,7 @@
 <a id="__codelineno-44-6" name="__codelineno-44-6"></a><span class="cm"> */</span>
 <a id="__codelineno-44-7" name="__codelineno-44-7"></a><span class="kd">public</span><span class="w"> </span><span class="kd">class</span> <span class="nc">Dao1Impl1</span><span class="w"> </span><span class="kd">implements</span><span class="w"> </span><span class="n">IDao1</span><span class="w"> </span><span class="p">{</span>
 <a id="__codelineno-44-8" name="__codelineno-44-8"></a>
-<a id="__codelineno-44-9" name="__codelineno-44-9"></a><span class="w">     </span><span class="c1">// we do something in the [dao] layer</span>
+<a id="__codelineno-44-9" name="__codelineno-44-9"></a><span class="w">     </span><span class="c1">// hacemos algo en la capa [dao]</span>
 <a id="__codelineno-44-10" name="__codelineno-44-10"></a><span class="w">  </span><span class="kd">public</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="nf">doSometingInDaoLayer</span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">a</span><span class="p">,</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">b</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
 <a id="__codelineno-44-11" name="__codelineno-44-11"></a><span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">a</span><span class="o">+</span><span class="n">b</span><span class="p">;</span>
 <a id="__codelineno-44-12" name="__codelineno-44-12"></a><span class="w">  </span><span class="p">}</span>
@@ -2170,7 +2173,7 @@
 <a id="__codelineno-45-6" name="__codelineno-45-6"></a><span class="cm"> */</span>
 <a id="__codelineno-45-7" name="__codelineno-45-7"></a><span class="kd">public</span><span class="w"> </span><span class="kd">class</span> <span class="nc">Dao1Impl2</span><span class="w"> </span><span class="kd">implements</span><span class="w"> </span><span class="n">IDao1</span><span class="w"> </span><span class="p">{</span>
 <a id="__codelineno-45-8" name="__codelineno-45-8"></a>
-<a id="__codelineno-45-9" name="__codelineno-45-9"></a><span class="w">     </span><span class="c1">// we do something in the [dao] layer</span>
+<a id="__codelineno-45-9" name="__codelineno-45-9"></a><span class="w">     </span><span class="c1">// hacemos algo en la capa [dao]</span>
 <a id="__codelineno-45-10" name="__codelineno-45-10"></a><span class="w">  </span><span class="kd">public</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="nf">doSometingInDaoLayer</span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">a</span><span class="p">,</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">b</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
 <a id="__codelineno-45-11" name="__codelineno-45-11"></a><span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">a</span><span class="o">-</span><span class="n">b</span><span class="p">;</span>
 <a id="__codelineno-45-12" name="__codelineno-45-12"></a><span class="w">  </span><span class="p">}</span>
@@ -2196,7 +2199,7 @@
 <a id="__codelineno-46-6" name="__codelineno-46-6"></a><span class="cm"> */</span>
 <a id="__codelineno-46-7" name="__codelineno-46-7"></a><span class="kd">public</span><span class="w"> </span><span class="kd">interface</span> <span class="nc">IDomain1</span><span class="w"> </span><span class="p">{</span>
 <a id="__codelineno-46-8" name="__codelineno-46-8"></a>
-<a id="__codelineno-46-9" name="__codelineno-46-9"></a><span class="w">     </span><span class="c1">// we do something in the [domain] layer</span>
+<a id="__codelineno-46-9" name="__codelineno-46-9"></a><span class="w">     </span><span class="c1">// hacemos algo en la capa [domain]</span>
 <a id="__codelineno-46-10" name="__codelineno-46-10"></a><span class="w">  </span><span class="kd">public</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="nf">doSomethingInDomainLayer</span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">a</span><span class="p">,</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">b</span><span class="p">);</span>
 <a id="__codelineno-46-11" name="__codelineno-46-11"></a><span class="p">}</span>
 </code></pre></div></td></tr></table></div>
@@ -2239,19 +2242,19 @@
 <a id="__codelineno-47-8" name="__codelineno-47-8"></a><span class="cm"> */</span>
 <a id="__codelineno-47-9" name="__codelineno-47-9"></a><span class="kd">public</span><span class="w"> </span><span class="kd">class</span> <span class="nc">Domain1Impl1</span><span class="w"> </span><span class="kd">implements</span><span class="w"> </span><span class="n">IDomain1</span><span class="w"> </span><span class="p">{</span>
 <a id="__codelineno-47-10" name="__codelineno-47-10"></a>
-<a id="__codelineno-47-11" name="__codelineno-47-11"></a><span class="w">     </span><span class="c1">// the [dao] layer access service</span>
+<a id="__codelineno-47-11" name="__codelineno-47-11"></a><span class="w">     </span><span class="c1">// el servicio de acceso a la capa [dao]</span>
 <a id="__codelineno-47-12" name="__codelineno-47-12"></a><span class="w">  </span><span class="kd">private</span><span class="w"> </span><span class="n">IDao1</span><span class="w"> </span><span class="n">dao1</span><span class="p">;</span>
 <a id="__codelineno-47-13" name="__codelineno-47-13"></a>
 <a id="__codelineno-47-14" name="__codelineno-47-14"></a><span class="w">  </span><span class="kd">public</span><span class="w"> </span><span class="nf">Domain1Impl1</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
-<a id="__codelineno-47-15" name="__codelineno-47-15"></a><span class="w">     </span><span class="c1">// constructor with no arguments</span>
+<a id="__codelineno-47-15" name="__codelineno-47-15"></a><span class="w">     </span><span class="c1">// constructor sin argumentos</span>
 <a id="__codelineno-47-16" name="__codelineno-47-16"></a><span class="w">  </span><span class="p">}</span>
 <a id="__codelineno-47-17" name="__codelineno-47-17"></a>
-<a id="__codelineno-47-18" name="__codelineno-47-18"></a><span class="w">     </span><span class="c1">// memorizes the [dao] layer access service</span>
+<a id="__codelineno-47-18" name="__codelineno-47-18"></a><span class="w">     </span><span class="c1">// almacena el servicio de acceso a la capa [dao]</span>
 <a id="__codelineno-47-19" name="__codelineno-47-19"></a><span class="w">  </span><span class="kd">public</span><span class="w"> </span><span class="nf">Domain1Impl1</span><span class="p">(</span><span class="n">IDao1</span><span class="w"> </span><span class="n">dao1</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
 <a id="__codelineno-47-20" name="__codelineno-47-20"></a><span class="w">    </span><span class="k">this</span><span class="p">.</span><span class="na">dao1</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">dao1</span><span class="p">;</span>
 <a id="__codelineno-47-21" name="__codelineno-47-21"></a><span class="w">  </span><span class="p">}</span>
 <a id="__codelineno-47-22" name="__codelineno-47-22"></a>
-<a id="__codelineno-47-23" name="__codelineno-47-23"></a><span class="w">     </span><span class="c1">// we do something in the [domain] layer</span>
+<a id="__codelineno-47-23" name="__codelineno-47-23"></a><span class="w">     </span><span class="c1">// hacemos algo en la capa [domain]</span>
 <a id="__codelineno-47-24" name="__codelineno-47-24"></a><span class="w">  </span><span class="kd">public</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="nf">doSomethingInDomainLayer</span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">a</span><span class="p">,</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">b</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
 <a id="__codelineno-47-25" name="__codelineno-47-25"></a><span class="w">    </span><span class="n">a</span><span class="o">++</span><span class="p">;</span>
 <a id="__codelineno-47-26" name="__codelineno-47-26"></a><span class="w">    </span><span class="n">b</span><span class="o">++</span><span class="p">;</span>
@@ -2298,19 +2301,19 @@
 <a id="__codelineno-48-8" name="__codelineno-48-8"></a><span class="cm"> */</span>
 <a id="__codelineno-48-9" name="__codelineno-48-9"></a><span class="kd">public</span><span class="w"> </span><span class="kd">class</span> <span class="nc">Domain1Impl2</span><span class="w"> </span><span class="kd">implements</span><span class="w"> </span><span class="n">IDomain1</span><span class="w"> </span><span class="p">{</span>
 <a id="__codelineno-48-10" name="__codelineno-48-10"></a>
-<a id="__codelineno-48-11" name="__codelineno-48-11"></a><span class="w">     </span><span class="c1">// the [dao] layer access service</span>
+<a id="__codelineno-48-11" name="__codelineno-48-11"></a><span class="w">     </span><span class="c1">// el servicio de acceso a la capa [dao]</span>
 <a id="__codelineno-48-12" name="__codelineno-48-12"></a><span class="w">  </span><span class="kd">private</span><span class="w"> </span><span class="n">IDao1</span><span class="w"> </span><span class="n">dao1</span><span class="p">;</span>
 <a id="__codelineno-48-13" name="__codelineno-48-13"></a>
 <a id="__codelineno-48-14" name="__codelineno-48-14"></a><span class="w">  </span><span class="kd">public</span><span class="w"> </span><span class="nf">Domain1Impl2</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
-<a id="__codelineno-48-15" name="__codelineno-48-15"></a><span class="w">     </span><span class="c1">// constructor with no arguments</span>
+<a id="__codelineno-48-15" name="__codelineno-48-15"></a><span class="w">     </span><span class="c1">// constructor sin argumentos</span>
 <a id="__codelineno-48-16" name="__codelineno-48-16"></a><span class="w">  </span><span class="p">}</span>
 <a id="__codelineno-48-17" name="__codelineno-48-17"></a>
-<a id="__codelineno-48-18" name="__codelineno-48-18"></a><span class="w">     </span><span class="c1">// memorizes the [dao] layer access service</span>
+<a id="__codelineno-48-18" name="__codelineno-48-18"></a><span class="w">     </span><span class="c1">// almacena el servicio de acceso a la capa [dao]</span>
 <a id="__codelineno-48-19" name="__codelineno-48-19"></a><span class="w">  </span><span class="kd">public</span><span class="w"> </span><span class="nf">Domain1Impl2</span><span class="p">(</span><span class="n">IDao1</span><span class="w"> </span><span class="n">dao1</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
 <a id="__codelineno-48-20" name="__codelineno-48-20"></a><span class="w">    </span><span class="k">this</span><span class="p">.</span><span class="na">dao1</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">dao1</span><span class="p">;</span>
 <a id="__codelineno-48-21" name="__codelineno-48-21"></a><span class="w">  </span><span class="p">}</span>
 <a id="__codelineno-48-22" name="__codelineno-48-22"></a>
-<a id="__codelineno-48-23" name="__codelineno-48-23"></a><span class="w">     </span><span class="c1">// we do something in the [domain] layer</span>
+<a id="__codelineno-48-23" name="__codelineno-48-23"></a><span class="w">     </span><span class="c1">// hacemos algo en la capa [domain]</span>
 <a id="__codelineno-48-24" name="__codelineno-48-24"></a><span class="w">  </span><span class="kd">public</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="nf">doSomethingInDomainLayer</span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">a</span><span class="p">,</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">b</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
 <a id="__codelineno-48-25" name="__codelineno-48-25"></a><span class="w">    </span><span class="n">a</span><span class="o">--</span><span class="p">;</span>
 <a id="__codelineno-48-26" name="__codelineno-48-26"></a><span class="w">    </span><span class="n">b</span><span class="o">--</span><span class="p">;</span>
@@ -2376,19 +2379,19 @@
 <a id="__codelineno-50-7" name="__codelineno-50-7"></a><span class="cm"> *  </span>
 <a id="__codelineno-50-8" name="__codelineno-50-8"></a><span class="cm"> */</span>
 <a id="__codelineno-50-9" name="__codelineno-50-9"></a><span class="kd">public</span><span class="w"> </span><span class="kd">class</span> <span class="nc">Control1Impl1</span><span class="w"> </span><span class="kd">implements</span><span class="w"> </span><span class="n">IControl1</span><span class="w"> </span><span class="p">{</span>
-<a id="__codelineno-50-10" name="__codelineno-50-10"></a><span class="w">   </span><span class="c1">// business class in layer [domain]</span>
+<a id="__codelineno-50-10" name="__codelineno-50-10"></a><span class="w">   </span><span class="c1">// clase de negocio en la capa [domain]</span>
 <a id="__codelineno-50-11" name="__codelineno-50-11"></a><span class="w">    </span><span class="kd">private</span><span class="w"> </span><span class="n">IDomain1</span><span class="w"> </span><span class="n">domain1</span><span class="p">;</span>
 <a id="__codelineno-50-12" name="__codelineno-50-12"></a>
 <a id="__codelineno-50-13" name="__codelineno-50-13"></a><span class="w">  </span><span class="kd">public</span><span class="w"> </span><span class="nf">Control1Impl1</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
-<a id="__codelineno-50-14" name="__codelineno-50-14"></a><span class="w">     </span><span class="c1">// constructor with no arguments</span>
+<a id="__codelineno-50-14" name="__codelineno-50-14"></a><span class="w">     </span><span class="c1">// constructor sin argumentos</span>
 <a id="__codelineno-50-15" name="__codelineno-50-15"></a><span class="w">  </span><span class="p">}</span>
 <a id="__codelineno-50-16" name="__codelineno-50-16"></a>
-<a id="__codelineno-50-17" name="__codelineno-50-17"></a><span class="w">     </span><span class="c1">// domain] layer access service enhancement</span>
+<a id="__codelineno-50-17" name="__codelineno-50-17"></a><span class="w">     </span><span class="c1">// servicio de acceso a la capa [domain]</span>
 <a id="__codelineno-50-18" name="__codelineno-50-18"></a><span class="w">  </span><span class="kd">public</span><span class="w"> </span><span class="nf">Control1Impl1</span><span class="p">(</span><span class="n">IDomain1</span><span class="w"> </span><span class="n">domain1</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
 <a id="__codelineno-50-19" name="__codelineno-50-19"></a><span class="w">    </span><span class="k">this</span><span class="p">.</span><span class="na">domain1</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">domain1</span><span class="p">;</span>
 <a id="__codelineno-50-20" name="__codelineno-50-20"></a><span class="w">  </span><span class="p">}</span>
 <a id="__codelineno-50-21" name="__codelineno-50-21"></a>
-<a id="__codelineno-50-22" name="__codelineno-50-22"></a><span class="w">     </span><span class="c1">// we&#39;re doing something</span>
+<a id="__codelineno-50-22" name="__codelineno-50-22"></a><span class="w">     </span><span class="c1">// estamos haciendo algo</span>
 <a id="__codelineno-50-23" name="__codelineno-50-23"></a><span class="w">  </span><span class="kd">public</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="nf">doSometingInControlLayer</span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">a</span><span class="p">,</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">b</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
 <a id="__codelineno-50-24" name="__codelineno-50-24"></a><span class="w">    </span><span class="n">a</span><span class="o">++</span><span class="p">;</span>
 <a id="__codelineno-50-25" name="__codelineno-50-25"></a><span class="w">    </span><span class="n">b</span><span class="o">++</span><span class="p">;</span>
@@ -2437,19 +2440,19 @@
 <a id="__codelineno-51-8" name="__codelineno-51-8"></a><span class="cm"> */</span>
 <a id="__codelineno-51-9" name="__codelineno-51-9"></a><span class="kd">public</span><span class="w"> </span><span class="kd">class</span> <span class="nc">Control1Impl2</span><span class="w"> </span><span class="kd">implements</span><span class="w"> </span><span class="n">IControl1</span><span class="w"> </span><span class="p">{</span>
 <a id="__codelineno-51-10" name="__codelineno-51-10"></a>
-<a id="__codelineno-51-11" name="__codelineno-51-11"></a><span class="w">     </span><span class="c1">// the [domain] layer access class</span>
+<a id="__codelineno-51-11" name="__codelineno-51-11"></a><span class="w">     </span><span class="c1">// la clase de acceso a la capa [domain]</span>
 <a id="__codelineno-51-12" name="__codelineno-51-12"></a><span class="w">    </span><span class="kd">private</span><span class="w"> </span><span class="n">IDomain1</span><span class="w"> </span><span class="n">domain1</span><span class="p">;</span>
 <a id="__codelineno-51-13" name="__codelineno-51-13"></a>
 <a id="__codelineno-51-14" name="__codelineno-51-14"></a><span class="w">  </span><span class="kd">public</span><span class="w"> </span><span class="nf">Control1Impl2</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
-<a id="__codelineno-51-15" name="__codelineno-51-15"></a><span class="w">     </span><span class="c1">// constructor with no arguments</span>
+<a id="__codelineno-51-15" name="__codelineno-51-15"></a><span class="w">     </span><span class="c1">// constructor sin argumentos</span>
 <a id="__codelineno-51-16" name="__codelineno-51-16"></a><span class="w">  </span><span class="p">}</span>
 <a id="__codelineno-51-17" name="__codelineno-51-17"></a>
-<a id="__codelineno-51-18" name="__codelineno-51-18"></a><span class="w">     </span><span class="c1">// stores the [domain] layer access class</span>
+<a id="__codelineno-51-18" name="__codelineno-51-18"></a><span class="w">     </span><span class="c1">// almacena la clase de acceso a la capa [domain]</span>
 <a id="__codelineno-51-19" name="__codelineno-51-19"></a><span class="w">  </span><span class="kd">public</span><span class="w"> </span><span class="nf">Control1Impl2</span><span class="p">(</span><span class="n">IDomain1</span><span class="w"> </span><span class="n">domain1</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
 <a id="__codelineno-51-20" name="__codelineno-51-20"></a><span class="w">    </span><span class="k">this</span><span class="p">.</span><span class="na">domain1</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">domain1</span><span class="p">;</span>
 <a id="__codelineno-51-21" name="__codelineno-51-21"></a><span class="w">  </span><span class="p">}</span>
 <a id="__codelineno-51-22" name="__codelineno-51-22"></a>
-<a id="__codelineno-51-23" name="__codelineno-51-23"></a><span class="w">     </span><span class="c1">// we&#39;re doing something</span>
+<a id="__codelineno-51-23" name="__codelineno-51-23"></a><span class="w">     </span><span class="c1">// estamos haciendo algo</span>
 <a id="__codelineno-51-24" name="__codelineno-51-24"></a><span class="w">  </span><span class="kd">public</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="nf">doSometingInControlLayer</span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">a</span><span class="p">,</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">b</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
 <a id="__codelineno-51-25" name="__codelineno-51-25"></a><span class="w">    </span><span class="n">a</span><span class="o">--</span><span class="p">;</span>
 <a id="__codelineno-51-26" name="__codelineno-51-26"></a><span class="w">    </span><span class="n">b</span><span class="o">--</span><span class="p">;</span>
@@ -2458,7 +2461,7 @@
 <a id="__codelineno-51-29" name="__codelineno-51-29"></a>
 <a id="__codelineno-51-30" name="__codelineno-51-30"></a><span class="p">}</span>
 </code></pre></div></td></tr></table></div>
-<h4 id="2465-spring-archivos-de-configuracion">2.4.6.5. <span style="color: #4f81bd"><strong><em><span style="color: #4f81bd">[Spring] Archivos de configuración</span></em></strong></span></h4>
+<h4 id="2465-los-archivos-de-configuracion-spring">2.4.6.5. <span style="color: #4f81bd">Los archivos de configuración [Spring]</span></h4>
 <p>Un primer [springMainTest1.xml]:</p>
 <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-52-1"> 1</a></span>
 <span class="normal"><a href="#__codelineno-52-2"> 2</a></span>
@@ -2481,16 +2484,16 @@
 <span class="normal"><a href="#__codelineno-52-19">19</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-52-1" name="__codelineno-52-1"></a><span class="cp">&lt;?xml version=&quot;1.0&quot; encoding=&quot;UTF-8&quot;?&gt;</span>
 <a id="__codelineno-52-2" name="__codelineno-52-2"></a><span class="cp">&lt;!DOCTYPE beans SYSTEM &quot;http://www.springframework.org/dtd/spring-beans.dtd&quot;&gt;</span>
 <a id="__codelineno-52-3" name="__codelineno-52-3"></a><span class="nt">&lt;beans&gt;</span>
-<a id="__codelineno-52-4" name="__codelineno-52-4"></a><span class="w">     </span><span class="cm">&lt;!-- the dao class --&gt;</span>
+<a id="__codelineno-52-4" name="__codelineno-52-4"></a><span class="w">     </span><span class="cm">&lt;!-- la clase dao --&gt;</span>
 <a id="__codelineno-52-5" name="__codelineno-52-5"></a><span class="w">    </span><span class="nt">&lt;bean</span><span class="w"> </span><span class="na">id=</span><span class="s">&quot;dao&quot;</span><span class="w"> </span><span class="na">class=</span><span class="s">&quot;istia.st.demo.dao.Dao1Impl1&quot;</span><span class="nt">&gt;</span>
 <a id="__codelineno-52-6" name="__codelineno-52-6"></a><span class="w">    </span><span class="nt">&lt;/bean&gt;</span>
-<a id="__codelineno-52-7" name="__codelineno-52-7"></a><span class="w">     </span><span class="cm">&lt;!-- the trade class --&gt;</span>
+<a id="__codelineno-52-7" name="__codelineno-52-7"></a><span class="w">     </span><span class="cm">&lt;!-- la clase de comercio --&gt;</span>
 <a id="__codelineno-52-8" name="__codelineno-52-8"></a><span class="w">    </span><span class="nt">&lt;bean</span><span class="w"> </span><span class="na">id=</span><span class="s">&quot;domain&quot;</span><span class="w"> </span><span class="na">class=</span><span class="s">&quot;istia.st.demo.domain.Domain1Impl1&quot;</span><span class="nt">&gt;</span>
 <a id="__codelineno-52-9" name="__codelineno-52-9"></a><span class="w">        </span><span class="nt">&lt;constructor-arg</span><span class="w"> </span><span class="na">index=</span><span class="s">&quot;0&quot;</span><span class="nt">&gt;</span>
 <a id="__codelineno-52-10" name="__codelineno-52-10"></a><span class="w">            </span><span class="nt">&lt;ref</span><span class="w"> </span><span class="na">bean=</span><span class="s">&quot;dao&quot;</span><span class="nt">/&gt;</span>
 <a id="__codelineno-52-11" name="__codelineno-52-11"></a><span class="w">        </span><span class="nt">&lt;/constructor-arg&gt;</span>
 <a id="__codelineno-52-12" name="__codelineno-52-12"></a><span class="w">    </span><span class="nt">&lt;/bean&gt;</span>
-<a id="__codelineno-52-13" name="__codelineno-52-13"></a><span class="w">     </span><span class="cm">&lt;!-- the control class --&gt;</span>
+<a id="__codelineno-52-13" name="__codelineno-52-13"></a><span class="w">     </span><span class="cm">&lt;!-- la clase de control --&gt;</span>
 <a id="__codelineno-52-14" name="__codelineno-52-14"></a><span class="w">    </span><span class="nt">&lt;bean</span><span class="w"> </span><span class="na">id=</span><span class="s">&quot;control&quot;</span><span class="w"> </span><span class="na">class=</span><span class="s">&quot;istia.st.demo.control.Control1Impl1&quot;</span><span class="nt">&gt;</span>
 <a id="__codelineno-52-15" name="__codelineno-52-15"></a><span class="w">        </span><span class="nt">&lt;constructor-arg</span><span class="w"> </span><span class="na">index=</span><span class="s">&quot;0&quot;</span><span class="nt">&gt;</span>
 <a id="__codelineno-52-16" name="__codelineno-52-16"></a><span class="w">            </span><span class="nt">&lt;ref</span><span class="w"> </span><span class="na">bean=</span><span class="s">&quot;domain&quot;</span><span class="nt">/&gt;</span>
@@ -2520,16 +2523,16 @@
 <span class="normal"><a href="#__codelineno-53-19">19</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-53-1" name="__codelineno-53-1"></a><span class="cp">&lt;?xml version=&quot;1.0&quot; encoding=&quot;UTF-8&quot;?&gt;</span>
 <a id="__codelineno-53-2" name="__codelineno-53-2"></a><span class="cp">&lt;!DOCTYPE beans SYSTEM &quot;http://www.springframework.org/dtd/spring-beans.dtd&quot;&gt;</span>
 <a id="__codelineno-53-3" name="__codelineno-53-3"></a><span class="nt">&lt;beans&gt;</span>
-<a id="__codelineno-53-4" name="__codelineno-53-4"></a><span class="w">     </span><span class="cm">&lt;!-- the dao class --&gt;</span>
+<a id="__codelineno-53-4" name="__codelineno-53-4"></a><span class="w">     </span><span class="cm">&lt;!-- la clase dao --&gt;</span>
 <a id="__codelineno-53-5" name="__codelineno-53-5"></a><span class="w">    </span><span class="nt">&lt;bean</span><span class="w"> </span><span class="na">id=</span><span class="s">&quot;dao&quot;</span><span class="w"> </span><span class="na">class=</span><span class="s">&quot;istia.st.demo.dao.Dao1Impl2&quot;</span><span class="nt">&gt;</span>
 <a id="__codelineno-53-6" name="__codelineno-53-6"></a><span class="w">    </span><span class="nt">&lt;/bean&gt;</span>
-<a id="__codelineno-53-7" name="__codelineno-53-7"></a><span class="w">     </span><span class="cm">&lt;!-- the trade class --&gt;</span>
+<a id="__codelineno-53-7" name="__codelineno-53-7"></a><span class="w">     </span><span class="cm">&lt;!-- la clase de comercio --&gt;</span>
 <a id="__codelineno-53-8" name="__codelineno-53-8"></a><span class="w">    </span><span class="nt">&lt;bean</span><span class="w"> </span><span class="na">id=</span><span class="s">&quot;domain&quot;</span><span class="w"> </span><span class="na">class=</span><span class="s">&quot;istia.st.demo.domain.Domain1Impl2&quot;</span><span class="nt">&gt;</span>
 <a id="__codelineno-53-9" name="__codelineno-53-9"></a><span class="w">        </span><span class="nt">&lt;constructor-arg</span><span class="w"> </span><span class="na">index=</span><span class="s">&quot;0&quot;</span><span class="nt">&gt;</span>
 <a id="__codelineno-53-10" name="__codelineno-53-10"></a><span class="w">            </span><span class="nt">&lt;ref</span><span class="w"> </span><span class="na">bean=</span><span class="s">&quot;dao&quot;</span><span class="nt">/&gt;</span>
 <a id="__codelineno-53-11" name="__codelineno-53-11"></a><span class="w">        </span><span class="nt">&lt;/constructor-arg&gt;</span>
 <a id="__codelineno-53-12" name="__codelineno-53-12"></a><span class="w">    </span><span class="nt">&lt;/bean&gt;</span>
-<a id="__codelineno-53-13" name="__codelineno-53-13"></a><span class="w">     </span><span class="cm">&lt;!-- the control class --&gt;</span>
+<a id="__codelineno-53-13" name="__codelineno-53-13"></a><span class="w">     </span><span class="cm">&lt;!-- la clase de control --&gt;</span>
 <a id="__codelineno-53-14" name="__codelineno-53-14"></a><span class="w">    </span><span class="nt">&lt;bean</span><span class="w"> </span><span class="na">id=</span><span class="s">&quot;control&quot;</span><span class="w"> </span><span class="na">class=</span><span class="s">&quot;istia.st.demo.control.Control1Impl2&quot;</span><span class="nt">&gt;</span>
 <a id="__codelineno-53-15" name="__codelineno-53-15"></a><span class="w">        </span><span class="nt">&lt;constructor-arg</span><span class="w"> </span><span class="na">index=</span><span class="s">&quot;0&quot;</span><span class="nt">&gt;</span>
 <a id="__codelineno-53-16" name="__codelineno-53-16"></a><span class="w">            </span><span class="nt">&lt;ref</span><span class="w"> </span><span class="na">bean=</span><span class="s">&quot;domain&quot;</span><span class="nt">/&gt;</span>
@@ -2537,8 +2540,8 @@
 <a id="__codelineno-53-18" name="__codelineno-53-18"></a><span class="w">    </span><span class="nt">&lt;/bean&gt;</span>
 <a id="__codelineno-53-19" name="__codelineno-53-19"></a><span class="nt">&lt;/beans&gt;</span>
 </code></pre></div></td></tr></table></div>
-<h4 id="2466-el-paquete-de-pruebas-istiastdemotests">2.4.6.6. <span style="color: #4f81bd"><strong><em><span style="color: #4f81bd">El paquete de pruebas [istia.st.demo.tests]</span></em></strong></span></h4>
-<p>Una prueba [main]:</p>
+<h4 id="2466-el-paquete-de-pruebas-istiastdemotests">2.4.6.6. <span style="color: #4f81bd">El paquete de pruebas [istia.st.demo.tests]</span></h4>
+<p>Una prueba de tipo [main]:</p>
 <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-54-1"> 1</a></span>
 <span class="normal"><a href="#__codelineno-54-2"> 2</a></span>
 <span class="normal"><a href="#__codelineno-54-3"> 3</a></span>
@@ -2574,18 +2577,18 @@
 <a id="__codelineno-54-11" name="__codelineno-54-11"></a><span class="cm"> */</span>
 <a id="__codelineno-54-12" name="__codelineno-54-12"></a><span class="kd">public</span><span class="w"> </span><span class="kd">class</span> <span class="nc">MainTest1</span><span class="w"> </span><span class="p">{</span>
 <a id="__codelineno-54-13" name="__codelineno-54-13"></a><span class="w">  </span><span class="kd">public</span><span class="w"> </span><span class="kd">static</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">main</span><span class="p">(</span><span class="n">String</span><span class="o">[]</span><span class="w"> </span><span class="n">arguments</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
-<a id="__codelineno-54-14" name="__codelineno-54-14"></a><span class="w">     </span><span class="c1">// we retrieve an implementation of the IControl1 interface</span>
+<a id="__codelineno-54-14" name="__codelineno-54-14"></a><span class="w">     </span><span class="c1">// obtenemos una implementación de la interfaz IControl1</span>
 <a id="__codelineno-54-15" name="__codelineno-54-15"></a><span class="w">    </span><span class="n">IControl1</span><span class="w"> </span><span class="n">control</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="n">IControl1</span><span class="p">)</span><span class="w"> </span><span class="p">(</span><span class="k">new</span><span class="w"> </span><span class="n">XmlBeanFactory</span><span class="p">(</span><span class="k">new</span><span class="w"> </span><span class="n">ClassPathResource</span><span class="p">(</span>
 <a id="__codelineno-54-16" name="__codelineno-54-16"></a><span class="w">        </span><span class="s">&quot;springMainTest1.xml&quot;</span><span class="p">))).</span><span class="na">getBean</span><span class="p">(</span><span class="s">&quot;control&quot;</span><span class="p">);</span>
-<a id="__codelineno-54-17" name="__codelineno-54-17"></a><span class="w">     </span><span class="c1">// we use the</span>
+<a id="__codelineno-54-17" name="__codelineno-54-17"></a><span class="w">     </span><span class="c1">// utilizamos el</span>
 <a id="__codelineno-54-18" name="__codelineno-54-18"></a><span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">10</span><span class="p">,</span><span class="w"> </span><span class="n">b</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">20</span><span class="p">;</span>
 <a id="__codelineno-54-19" name="__codelineno-54-19"></a><span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">res</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">control</span><span class="p">.</span><span class="na">doSometingInControlLayer</span><span class="p">(</span><span class="n">a</span><span class="p">,</span><span class="w"> </span><span class="n">b</span><span class="p">);</span>
-<a id="__codelineno-54-20" name="__codelineno-54-20"></a><span class="w">     </span><span class="c1">// the result is displayed</span>
+<a id="__codelineno-54-20" name="__codelineno-54-20"></a><span class="w">     </span><span class="c1">// se muestra el resultado</span>
 <a id="__codelineno-54-21" name="__codelineno-54-21"></a><span class="w">    </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="s">&quot;control(&quot;</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="s">&quot;,&quot;</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">b</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="s">&quot;)=&quot;</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">res</span><span class="p">);</span>
 <a id="__codelineno-54-22" name="__codelineno-54-22"></a><span class="w">  </span><span class="p">}</span>
 <a id="__codelineno-54-23" name="__codelineno-54-23"></a><span class="p">}</span>
 </code></pre></div></td></tr></table></div>
-<p>Resultados mostrados en la consola de Eclipse:</p>
+<p>Resultados obtenidos en la consola de Eclipse:</p>
 <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-55-1"> 1</a></span>
 <span class="normal"><a href="#__codelineno-55-2"> 2</a></span>
 <span class="normal"><a href="#__codelineno-55-3"> 3</a></span>
@@ -2612,7 +2615,7 @@
 <a id="__codelineno-55-12" name="__codelineno-55-12"></a><span class="n">INFO</span><span class="p">:</span> <span class="n">Bean</span> <span class="s1">&#39;control&#39;</span> <span class="n">instantiated</span> <span class="n">via</span> <span class="n">constructor</span> <span class="p">[</span><span class="n">public</span> <span class="n">istia</span><span class="o">.</span><span class="n">st</span><span class="o">.</span><span class="n">demo</span><span class="o">.</span><span class="n">control</span><span class="o">.</span><span class="n">Control1Impl1</span><span class="p">(</span><span class="n">istia</span><span class="o">.</span><span class="n">st</span><span class="o">.</span><span class="n">demo</span><span class="o">.</span><span class="n">domain</span><span class="o">.</span><span class="n">IDomain1</span><span class="p">)]</span>
 <a id="__codelineno-55-13" name="__codelineno-55-13"></a><span class="n">control</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span><span class="mi">20</span><span class="p">)</span><span class="o">=</span><span class="mi">34</span>
 </code></pre></div></td></tr></table></div>
-<p>Otra prueba utilizando el segundo archivo de configuración [Spring]:</p>
+<p>Otra prueba que utiliza el segundo archivo de configuración [Spring]:</p>
 <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-56-1"> 1</a></span>
 <span class="normal"><a href="#__codelineno-56-2"> 2</a></span>
 <span class="normal"><a href="#__codelineno-56-3"> 3</a></span>
@@ -2646,18 +2649,18 @@
 <a id="__codelineno-56-10" name="__codelineno-56-10"></a><span class="cm"> */</span>
 <a id="__codelineno-56-11" name="__codelineno-56-11"></a><span class="kd">public</span><span class="w"> </span><span class="kd">class</span> <span class="nc">MainTest2</span><span class="w"> </span><span class="p">{</span>
 <a id="__codelineno-56-12" name="__codelineno-56-12"></a><span class="w">  </span><span class="kd">public</span><span class="w"> </span><span class="kd">static</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">main</span><span class="p">(</span><span class="n">String</span><span class="o">[]</span><span class="w"> </span><span class="n">arguments</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
-<a id="__codelineno-56-13" name="__codelineno-56-13"></a><span class="w">     </span><span class="c1">// we retrieve an implementation of the IControl1 interface</span>
+<a id="__codelineno-56-13" name="__codelineno-56-13"></a><span class="w">     </span><span class="c1">// obtenemos una implementación de la interfaz IControl1</span>
 <a id="__codelineno-56-14" name="__codelineno-56-14"></a><span class="w">    </span><span class="n">IControl1</span><span class="w"> </span><span class="n">control</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="n">IControl1</span><span class="p">)</span><span class="w"> </span><span class="p">(</span><span class="k">new</span><span class="w"> </span><span class="n">XmlBeanFactory</span><span class="p">(</span><span class="k">new</span><span class="w"> </span><span class="n">ClassPathResource</span><span class="p">(</span>
 <a id="__codelineno-56-15" name="__codelineno-56-15"></a><span class="w">        </span><span class="s">&quot;springMainTest2.xml&quot;</span><span class="p">))).</span><span class="na">getBean</span><span class="p">(</span><span class="s">&quot;control&quot;</span><span class="p">);</span>
-<a id="__codelineno-56-16" name="__codelineno-56-16"></a><span class="w">     </span><span class="c1">// we use the</span>
+<a id="__codelineno-56-16" name="__codelineno-56-16"></a><span class="w">     </span><span class="c1">// utilizamos el</span>
 <a id="__codelineno-56-17" name="__codelineno-56-17"></a><span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">10</span><span class="p">,</span><span class="w"> </span><span class="n">b</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">20</span><span class="p">;</span>
 <a id="__codelineno-56-18" name="__codelineno-56-18"></a><span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">res</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">control</span><span class="p">.</span><span class="na">doSometingInControlLayer</span><span class="p">(</span><span class="n">a</span><span class="p">,</span><span class="w"> </span><span class="n">b</span><span class="p">);</span>
-<a id="__codelineno-56-19" name="__codelineno-56-19"></a><span class="w">     </span><span class="c1">// the result is displayed</span>
+<a id="__codelineno-56-19" name="__codelineno-56-19"></a><span class="w">     </span><span class="c1">// se muestra el resultado</span>
 <a id="__codelineno-56-20" name="__codelineno-56-20"></a><span class="w">    </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="s">&quot;control(&quot;</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="s">&quot;,&quot;</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">b</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="s">&quot;)=&quot;</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">res</span><span class="p">);</span>
 <a id="__codelineno-56-21" name="__codelineno-56-21"></a><span class="w">  </span><span class="p">}</span>
 <a id="__codelineno-56-22" name="__codelineno-56-22"></a><span class="p">}</span>
 </code></pre></div></td></tr></table></div>
-<p>Resultados mostrados en la consola de Eclipse:</p>
+<p>Resultados obtenidos en la consola de Eclipse:</p>
 <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-57-1"> 1</a></span>
 <span class="normal"><a href="#__codelineno-57-2"> 2</a></span>
 <span class="normal"><a href="#__codelineno-57-3"> 3</a></span>
@@ -2684,7 +2687,7 @@
 <a id="__codelineno-57-12" name="__codelineno-57-12"></a><span class="n">INFO</span><span class="p">:</span> <span class="n">Bean</span> <span class="s1">&#39;control&#39;</span> <span class="n">instantiated</span> <span class="n">via</span> <span class="n">constructor</span> <span class="p">[</span><span class="n">public</span> <span class="n">istia</span><span class="o">.</span><span class="n">st</span><span class="o">.</span><span class="n">demo</span><span class="o">.</span><span class="n">control</span><span class="o">.</span><span class="n">Control1Impl2</span><span class="p">(</span><span class="n">istia</span><span class="o">.</span><span class="n">st</span><span class="o">.</span><span class="n">demo</span><span class="o">.</span><span class="n">domain</span><span class="o">.</span><span class="n">IDomain1</span><span class="p">)]</span>
 <a id="__codelineno-57-13" name="__codelineno-57-13"></a><span class="n">control</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span><span class="mi">20</span><span class="p">)</span><span class="o">=-</span><span class="mi">10</span>
 </code></pre></div></td></tr></table></div>
-<p>Por último, una prueba JUnit:</p>
+<p>Por último, una prueba Junit:</p>
 <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-58-1"> 1</a></span>
 <span class="normal"><a href="#__codelineno-58-2"> 2</a></span>
 <span class="normal"><a href="#__codelineno-58-3"> 3</a></span>
@@ -2726,17 +2729,17 @@
 <a id="__codelineno-58-11" name="__codelineno-58-11"></a><span class="cm"> */</span>
 <a id="__codelineno-58-12" name="__codelineno-58-12"></a><span class="kd">public</span><span class="w"> </span><span class="kd">class</span> <span class="nc">JunitTest2Control1</span><span class="w"> </span><span class="kd">extends</span><span class="w"> </span><span class="n">TestCase</span><span class="w"> </span><span class="p">{</span>
 <a id="__codelineno-58-13" name="__codelineno-58-13"></a><span class="w">  </span><span class="kd">public</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">testControl1</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
-<a id="__codelineno-58-14" name="__codelineno-58-14"></a><span class="w">     </span><span class="c1">// we retrieve an implementation of the IControl1 interface</span>
+<a id="__codelineno-58-14" name="__codelineno-58-14"></a><span class="w">     </span><span class="c1">// obtenemos una implementación de la interfaz IControl1</span>
 <a id="__codelineno-58-15" name="__codelineno-58-15"></a><span class="w">    </span><span class="n">IControl1</span><span class="w"> </span><span class="n">control1</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="n">IControl1</span><span class="p">)</span><span class="w"> </span><span class="p">(</span><span class="k">new</span><span class="w"> </span><span class="n">XmlBeanFactory</span><span class="p">(</span><span class="k">new</span><span class="w"> </span><span class="n">ClassPathResource</span><span class="p">(</span>
 <a id="__codelineno-58-16" name="__codelineno-58-16"></a><span class="w">        </span><span class="s">&quot;springMainTest1.xml&quot;</span><span class="p">))).</span><span class="na">getBean</span><span class="p">(</span><span class="s">&quot;control&quot;</span><span class="p">);</span>
-<a id="__codelineno-58-17" name="__codelineno-58-17"></a><span class="w">     </span><span class="c1">// we use the</span>
+<a id="__codelineno-58-17" name="__codelineno-58-17"></a><span class="w">     </span><span class="c1">// utilizamos el</span>
 <a id="__codelineno-58-18" name="__codelineno-58-18"></a><span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">a1</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">10</span><span class="p">,</span><span class="w"> </span><span class="n">b1</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">20</span><span class="p">;</span>
 <a id="__codelineno-58-19" name="__codelineno-58-19"></a><span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">res1</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">control1</span><span class="p">.</span><span class="na">doSometingInControlLayer</span><span class="p">(</span><span class="n">a1</span><span class="p">,</span><span class="w"> </span><span class="n">b1</span><span class="p">);</span>
 <a id="__codelineno-58-20" name="__codelineno-58-20"></a><span class="w">    </span><span class="n">assertEquals</span><span class="p">(</span><span class="mi">34</span><span class="p">,</span><span class="w"> </span><span class="n">res1</span><span class="p">);</span>
-<a id="__codelineno-58-21" name="__codelineno-58-21"></a><span class="w">     </span><span class="c1">// we retrieve another implementation of the IControl1 interface</span>
+<a id="__codelineno-58-21" name="__codelineno-58-21"></a><span class="w">     </span><span class="c1">// recuperamos otra implementación de la interfaz IControl1</span>
 <a id="__codelineno-58-22" name="__codelineno-58-22"></a><span class="w">    </span><span class="n">IControl1</span><span class="w"> </span><span class="n">control2</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="n">IControl1</span><span class="p">)</span><span class="w"> </span><span class="p">(</span><span class="k">new</span><span class="w"> </span><span class="n">XmlBeanFactory</span><span class="p">(</span><span class="k">new</span><span class="w"> </span><span class="n">ClassPathResource</span><span class="p">(</span>
 <a id="__codelineno-58-23" name="__codelineno-58-23"></a><span class="w">        </span><span class="s">&quot;springMainTest2.xml&quot;</span><span class="p">))).</span><span class="na">getBean</span><span class="p">(</span><span class="s">&quot;control&quot;</span><span class="p">);</span>
-<a id="__codelineno-58-24" name="__codelineno-58-24"></a><span class="w">     </span><span class="c1">// we use the</span>
+<a id="__codelineno-58-24" name="__codelineno-58-24"></a><span class="w">     </span><span class="c1">// utilizamos el</span>
 <a id="__codelineno-58-25" name="__codelineno-58-25"></a><span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">a2</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">10</span><span class="p">,</span><span class="w"> </span><span class="n">b2</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">20</span><span class="p">;</span>
 <a id="__codelineno-58-26" name="__codelineno-58-26"></a><span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">res2</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">control2</span><span class="p">.</span><span class="na">doSometingInControlLayer</span><span class="p">(</span><span class="n">a2</span><span class="p">,</span><span class="w"> </span><span class="n">b2</span><span class="p">);</span>
 <a id="__codelineno-58-27" name="__codelineno-58-27"></a><span class="w">    </span><span class="n">assertEquals</span><span class="p">(</span><span class="o">-</span><span class="mi">10</span><span class="p">,</span><span class="w"> </span><span class="n">res2</span><span class="p">);</span>
@@ -2744,42 +2747,42 @@
 <a id="__codelineno-58-29" name="__codelineno-58-29"></a><span class="p">}</span>
 </code></pre></div></td></tr></table></div>
 <h2 id="25-conclusion">2.5. <span style="color: #4f81bd">Conclusión</span></h2>
-<p>El marco Spring ofrece una verdadera flexibilidad tanto en la arquitectura de la aplicación como en la configuración. Hemos utilizado el concepto de IoC, uno de los dos pilares de Spring. El otro pilar es la AOP (programación orientada a aspectos), que no hemos tratado. Permite añadir «comportamiento» a un método de clase mediante la configuración sin modificar el código del método. En términos sencillos, la AOP permite filtrar las llamadas a determinados métodos:</p>
-<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/10000000000003F2000000C77329320D.png" width="505" height="100" style="display:inline-block; margin:4px;width:13.361cm;height:2.633cm;" class="odt-zoomable" data-zoom-src="images/10000000000003F2000000C77329320D.png" /></td></tr></table>
+<p>El marco Spring ofrece una gran flexibilidad tanto en la arquitectura de las aplicaciones como en su configuración. Hemos utilizado el concepto IoC, uno de los dos pilares de Spring. El otro pilar es AOP (programación orientada a aspectos), que no hemos presentado. Permite añadir, mediante configuración, «comportamiento» a un método de clase sin modificar el código de esta. Esquemáticamente, AOP permite filtrar las llamadas a determinados métodos:</p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/10000000000003F2000000C77329320D.png" width="505" height="100" style="display:inline-block; margin:4px;width:13.361cm;height:2.633cm;" class="odt-zoomable" data-zoom-src="images/10000000000003F2000000C77329320D.png" /></td></tr></table>
 
 <ul>
-  <li>el filtro se puede ejecutar antes o después del método de destino M, o en ambos casos.
+  <li>el filtro puede ejecutarse antes o después del método M de destino, o en ambos casos.
   </li>
-  <li>El método M no tiene conocimiento de estos filtros. Se definen en el archivo de configuración de Spring.
+  <li>el método M ignora la existencia de estos filtros. Estos se definen en el archivo de configuración  de Spring.
   </li>
-  <li>El código del método M no se modifica. Los filtros son clases Java que deben implementarse. Spring proporciona filtros predefinidos, especialmente para gestionar transacciones de sistemas de gestión de bases de datos (DBMS).
+  <li>El código del método M no se modifica. Los filtros son clases Java que hay que crear. Spring proporciona filtros predefinidos, en particular para gestionar las transacciones de SGBD.
   </li>
   <li>Los filtros son beans y, como tales, se definen en el archivo de configuración de Spring como beans.
   </li>
 </ul>
 
-<p>Un filtro común es el filtro de transacciones. Consideremos un método M en la capa de negocio que realiza dos operaciones inseparables sobre los datos (una unidad de trabajo). Llama a dos métodos, M1 y M2, en la capa DAO para realizar estas dos operaciones.</p>
-<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/1000000000000231000001018A4A6B06.png" width="281" height="129" style="display:inline-block; margin:4px;width:7.422cm;height:3.401cm;" class="odt-zoomable" data-zoom-src="images/1000000000000231000001018A4A6B06.png" /></td></tr></table>
+<p>Un filtro habitual es el filtro transaccional. Tomemos un método M de la capa de negocio que realiza dos operaciones indisociables sobre los datos (unidad de trabajo). Este método recurre a dos métodos M1 y M2 de la capa DAO para realizar estas dos operaciones.</p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/1000000000000231000001018A4A6B06.png" width="281" height="129" style="display:inline-block; margin:4px;width:7.422cm;height:3.401cm;" class="odt-zoomable" data-zoom-src="images/1000000000000231000001018A4A6B06.png" /></td></tr></table>
 
-<p>Dado que reside en la capa de negocio, el método M abstrae el almacenamiento de datos subyacente. Por ejemplo, no necesita suponer que los datos se almacenan en un DBMS ni que debe incluir las llamadas a los métodos M1 y M2 dentro de una transacción del DBMS. Corresponde a la capa DAO gestionar estos detalles. Una solución al problema anterior es crear un método en la capa DAO que llame a su vez a los métodos M1 y M2, envolviendo estas llamadas dentro de una transacción del SGBD.</p>
-<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/100000000000034300000139582C97DF.png" width="418" height="157" style="display:inline-block; margin:4px;width:11.047cm;height:4.142cm;" class="odt-zoomable" data-zoom-src="images/100000000000034300000139582C97DF.png" /></td></tr></table>
+<p>Al estar en la capa de negocio, el método M no se ocupa del soporte de estos datos. No tiene, por ejemplo, que suponer que los datos se encuentran en un SGBD ni que necesita incluir las dos llamadas a los métodos M1 y M2 dentro de una transacción de SGBD. Es la capa DAO la que debe ocuparse de estos detalles. Una solución al problema anterior es, por tanto, crear un método en la capa DAO que, a su vez, llamara a los métodos M1 y M2, llamadas que englobaría en una transacción de SGBD.</p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/100000000000034300000139582C97DF.png" width="418" height="157" style="display:inline-block; margin:4px;width:11.047cm;height:4.142cm;" class="odt-zoomable" data-zoom-src="images/100000000000034300000139582C97DF.png" /></td></tr></table>
 
-<p>La solución de filtrado AOP es más flexible. Permite definir un filtro que, antes de llamar a M, iniciará una transacción y, tras la llamada, realizará un commit o un rollback según corresponda.</p>
-<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/1000000000000540000000DEF56BFCBF.png" width="672" height="111" style="display:inline-block; margin:4px;width:17.78cm;height:2.937cm;" class="odt-zoomable" data-zoom-src="images/1000000000000540000000DEF56BFCBF.png" /></td></tr></table>
+<p>La solución de filtrado AOP es más flexible. Permitirá definir un filtro que, antes de la llamada a M, iniciará una transacción y, tras la llamada, realizará un commit o un rollback según el caso.</p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/1000000000000540000000DEF56BFCBF.png" width="672" height="111" style="display:inline-block; margin:4px;width:17.78cm;height:2.937cm;" class="odt-zoomable" data-zoom-src="images/1000000000000540000000DEF56BFCBF.png" /></td></tr></table>
 
 <p>Este enfoque presenta varias ventajas:</p>
 <ul>
-  <li>una vez definido el filtro, se puede aplicar a múltiples métodos, por ejemplo, a todos aquellos que requieran una transacción
+  <li>una vez definido el filtro, se puede aplicar a varios métodos, por ejemplo, a todos aquellos que necesiten una transacción
   </li>
-  <li>no es necesario reescribir los métodos filtrados
+  <li>los métodos así filtrados no tienen que reescribirse
   </li>
-  <li>dado que los filtros que se van a utilizar se definen mediante la configuración, se pueden modificar
+  <li>los filtros que se van a utilizar se definen mediante la configuración, por lo que se pueden cambiar
   </li>
 </ul>
 
-<p>Además de los conceptos de IoC y AOP, Spring proporciona numerosas clases de apoyo para aplicaciones de tres capas:</p>
+<p>Además de los conceptos IoC y AOP, Spring ofrece numerosas clases de soporte para aplicaciones de tres capas:</p>
 <ul>
-  <li>para JDBC, SQLMap (iBatis), Hibernate y JDO (Java Data Object) en la capa DAO
+  <li>para Jdbc, SqlMap (Ibatis), Hibernate, JDO (Java Data Object) en la capa DAO
   </li>
   <li>para el modelo MVC en la capa de interfaz de usuario
   </li>

@@ -15,7 +15,7 @@
         <link rel="canonical" href="https://stahe.github.io/es-java-web3tier-mars-2005/conclusion.html">
       
       
-        <link rel="prev" href="articulo-2-ejemplos-de-arquitecturas-web-de-tres-capas.html">
+        <link rel="prev" href="articulo-2---ejemplos-de-arquitecturas-web-de-tres-capas.html">
       
       
         <link rel="next" href="anexos.html">
@@ -56,6 +56,8 @@
     
     
       <link rel="stylesheet" href="stylesheets/focus.css">
+    
+      <link rel="stylesheet" href="stylesheets/bidi.css">
     
     <script>__md_scope=new URL(".",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
@@ -357,14 +359,14 @@
   
   
     <li class="md-nav__item">
-      <a href="articulo-2-ejemplos-de-arquitecturas-web-de-tres-capas.html" class="md-nav__link">
+      <a href="articulo-2---ejemplos-de-arquitecturas-web-de-tres-capas.html" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    3. Artículo 2: Ejemplos de arquitecturas web de tres capas
+    3. Artículo 2 - Ejemplos de arquitecturas web de tres capas
   
 
     
@@ -459,17 +461,17 @@
 
 
 <h1 id="4-conclusion">4. <span style="color: #365f91">Conclusión</span></h1>
-<p>Recapitulemos lo que queríamos hacer. Queríamos crear la siguiente aplicación web MVC de tres capas:</p>
-<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top;"><img src="images/10000000000006F3000001EB3885D79F.png" width="680" height="188" style="display:inline-block; margin:4px;width:17.997cm;height:4.967cm;" class="odt-zoomable" data-zoom-src="images/10000000000006F3000001EB3885D79F.png" /></td></tr></table>
+<p>Recordemos lo que queríamos hacer. Queríamos construir la siguiente aplicación web MVC de tres capas:</p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/10000000000006F3000001EB3885D79F.png" width="680" height="188" style="display:inline-block; margin:4px;width:17.997cm;height:4.967cm;" class="odt-zoomable" data-zoom-src="images/10000000000006F3000001EB3885D79F.png" /></td></tr></table>
 
 <ul>
-  <li>El modelo ya estaba implementado. Las tres soluciones propuestas lo utilizaban de forma idéntica
+  <li>el modelo ya estaba definido. Se utilizó de forma idéntica en las tres soluciones propuestas
   </li>
-  <li>, ya que se mantuvo estrictamente la independencia de capas, por lo que la capa [web] podía implementarse de tres formas diferentes sin afectar al modelo. Trabajamos exclusivamente dentro de la capa [web].
+  <li>ya que se había respetado escrupulosamente la independencia de las capas, la capa [web] se pudo implementar de tres formas diferentes sin alterar el modelo. Solo trabajamos en la capa [web].
   </li>
-  <li>Las soluciones son similares. Mientras que en la primera solución teníamos un único servlet con un método por acción que gestionar, en las otras dos soluciones también tenemos un único servlet, pero despojado de los métodos de gestión de acciones, cuya gestión ahora se lleva a cabo mediante clases separadas. La función de estas clases era idéntica a la de los métodos de la primera solución.
+  <li>Las soluciones son similares. Mientras que en la primera solución teníamos un único servlet con un método por cada acción a procesar, en las otras dos soluciones también tenemos un único servlet, pero sin los métodos de procesamiento de acciones, ya que este procesamiento lo realizan ahora clases separadas. La función de estas era idéntica a la de los métodos de la primera solución.
   </li>
-  <li>El uso de [Spring] en esta aplicación nos permite elegir las clases que implementan las interfaces Java de las capas [domain] y [dao]. Estas clases de implementación podrían modificarse dentro de una capa sin que ello afectara a las demás capas. Solo habría que modificar el archivo de configuración de Spring. De este modo, la capa [DAO], gestionada actualmente por la herramienta [sqlMap], podría gestionarse mediante la herramienta [Hibernate]. Esto afectaría a la capa [DAO], pero no tendría ningún impacto en las capas [Web] y [Domain].
+  <li>El uso de [Spring] en esta aplicación nos permite elegir las clases de implementación de las interfaces Java de las capas [domain] y [dao]. Estas clases de implementación podrían modificarse en una capa sin que ello afectara a las demás capas. Solo habría que cambiar el archivo de configuración de Spring. Así, la capa [dao], que aquí se gestiona mediante la herramienta [sqlMap], podría gestionarse mediante la herramienta [Hibernate]. Esto afectaría a la capa [dao], pero en absoluto a las capas [web] y [domain].
   </li>
 </ul>
 
